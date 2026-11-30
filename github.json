@@ -1152,6 +1152,25 @@
   "merge": null,
   "url": "https://github.com/openssl/openssl/pull/33799"
  },
+ "openssl/openssl#34079": {
+  "approvals": [],
+  "live": {
+   "checks": {
+    "fail": 0,
+    "pass": 1,
+    "pending": 0
+   },
+   "ci_waiting": 0,
+   "draft": false,
+   "ended": null,
+   "first_response": null,
+   "last_response": null,
+   "opened": "2026-11-30",
+   "stage": "review"
+  },
+  "merge": null,
+  "url": "https://github.com/openssl/openssl/pull/34079"
+ },
  "randombit/botan#6082": {
   "approvals": [],
   "live": {
