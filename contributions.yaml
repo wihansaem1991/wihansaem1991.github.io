@@ -2469,6 +2469,52 @@ entries:
         받게 했습니다. 각 수정을 되돌리면 실패하는 시험 두 개를 붙였고, 수정 뒤 Wycheproof AEAD 벡터는 한 번에
         복호할 때와 나눠 복호할 때 모두 불일치 0입니다.
 
+  - project: Kryoptic
+    repo: latchset/kryoptic
+    pr: 611
+    title:
+      en: Return specific PKCS#11 errors for invalid EdDSA, EC point and ECDH input
+      ko: 잘못된 EdDSA·EC 점·ECDH 입력에 알맞은 PKCS#11 오류 코드 돌려주기
+    type: bugfix
+    cve: null
+    cvss: null
+    status: open
+    submitted: 2026-11-30
+    defect:
+      en: >-
+        Invalid input from the caller came back as `CKR_DEVICE_ERROR`, a token fault: an EdDSA context over 255
+        bytes or an empty Ed25519ctx context, a malformed `CKA_EC_POINT`, an Edwards key used as the ECDH base
+        key, and a low order X25519/X448 peer. Kryoptic accepted the value, OpenSSL refused it, and the failure
+        fell through to the default error mapping.
+      ko: >-
+        호출자가 준 잘못된 입력이 토큰 고장을 뜻하는 `CKR_DEVICE_ERROR`로 돌아왔습니다. 255바이트가 넘는 EdDSA 문맥이나
+        빈 Ed25519ctx 문맥, 잘못된 `CKA_EC_POINT`, ECDH 기준 키로 쓴 Edwards 키, X25519·X448 저차 상대점이
+        그랬습니다. Kryoptic이 값을 받아들이고 OpenSSL이 거부하면, 그 실패가 기본 오류 매핑으로 빠졌습니다.
+    background:
+      en: >-
+        PKCS#11 3.2 return values (`CKR_MECHANISM_PARAM_INVALID`, `CKR_ATTRIBUTE_VALUE_INVALID`,
+        `CKR_KEY_TYPE_INCONSISTENT`, `CKR_PUBLIC_KEY_INVALID`), the RFC 8032 context rules for Ed25519ctx and
+        Ed448, and RFC 7748 6.1, which makes X25519/X448 refuse an all-zero shared secret.
+      ko: >-
+        PKCS#11 3.2 반환 코드(`CKR_MECHANISM_PARAM_INVALID`·`CKR_ATTRIBUTE_VALUE_INVALID`·`CKR_KEY_TYPE_INCONSISTENT`·
+        `CKR_PUBLIC_KEY_INVALID`), Ed25519ctx·Ed448 문맥에 관한 RFC 8032 규칙, X25519·X448이 0으로만 된 공유 비밀을
+        거부하게 하는 RFC 7748 6.1을 바탕으로 했습니다.
+    found_by:
+      en: >-
+        A sweep that passed malformed mechanism parameters and attribute values to every mechanism (about 3,800
+        combinations) and flagged each `CKR_DEVICE_ERROR`; a known HKDF case served as the positive control.
+      ko: >-
+        모든 메커니즘에 잘못된 매개변수와 속성값을 넣고(약 3,800 조합) `CKR_DEVICE_ERROR`가 나오는 곳을 골라내는 측정
+        도구로 찾았습니다. 이미 알던 HKDF 결함을 기준점으로 써서 도구가 결함을 잡는지 확인했습니다.
+    fix:
+      en: >-
+        Four commits fold the checks into the existing parameter and point validation, add a key type check to
+        ECDH, and map only the low order failure of a plain X25519/X448 derive. Each new test fails when its fix is
+        reverted.
+      ko: >-
+        커밋 네 개로, 검사를 기존 매개변수·점 검증 줄에 합치고, ECDH에 키 종류 검사를 넣고, X25519·X448 일반 파생의 저차점
+        실패만 골라 매핑했습니다. 새 시험마다 수정을 되돌리면 실패합니다.
+
 # Repositories being audited now, shown in the "Repositories" tab in this order. about: what the
 # project is; focus: what I look at there. The pull request counts per stage come from `entries`.
 # `link` replaces the GitHub address (OpenVPN: the Gerrit query); `status` is shown only when the
