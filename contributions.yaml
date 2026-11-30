@@ -118,6 +118,58 @@ entries:
       ko: >-
         인코딩 버퍼를 `OPENSSL_clear_free()`로 해제합니다. 새 시험 `test_type_specific_der_cleanse`는 감시
         할당자를 건 채 RSA 키를 두 방식으로 인코딩하고, 수정이 없으면 실패합니다.
+    review:
+      en: >-
+        Approved by one reviewer, who then asked for an alternative that clears only on the private
+        key path, since the same function also encodes public keys and parameters (#34079).
+      ko: >-
+        리뷰어 한 명이 승인한 뒤, 같은 함수가 공개키·매개변수도 인코딩하니 개인키 경로만 지우는 대안을
+        따로 내 달라고 했습니다(#34079).
+
+  - project: OpenSSL
+    repo: openssl/openssl
+    pr: 34079
+    title:
+      en: Clear only the type-specific private key DER
+      ko: 키 형식별(type-specific) DER 중 개인키만 지우기
+    type: hardening
+    cve: null
+    cvss: null
+    status: open
+    submitted: 2026-11-30
+    decided: null
+    defect:
+      en: >-
+        The same defect as #33426: `key_to_type_specific_der_bio()` frees the DER of an RSA, DSA, EC
+        or SM2 private key with `OPENSSL_free()`, leaving the whole key in freed memory. The function
+        is shared by the private key, public key and parameter encoders.
+      ko: >-
+        #33426과 같은 결함입니다. `key_to_type_specific_der_bio()`가 RSA·DSA·EC·SM2 개인키 DER를
+        `OPENSSL_free()`로 해제해 키 전체가 해제된 메모리에 남습니다. 이 함수는 개인키·공개키·매개변수
+        인코더가 함께 씁니다.
+    background:
+      en: >-
+        ISO/IEC 19790 (FIPS 140-3, KCMVP) zeroisation applies to critical security parameters, not to
+        public keys or domain parameters, and the OpenSSL 3 encoder tables pick a separate
+        priv/pub/param function for each selection.
+      ko: >-
+        ISO/IEC 19790(FIPS 140-3·KCMVP) 제로화 요건은 핵심 보안 매개변수에 걸리고 공개키·도메인 매개변수에는
+        걸리지 않는다는 점, OpenSSL 3 인코더 표가 선택마다 priv·pub·param 함수를 따로 고른다는 점을
+        바탕으로 했습니다.
+    found_by:
+      en: >-
+        A reviewer's request on #33426 to clear only on the private key path, as an alternative PR.
+      ko: >-
+        #33426 리뷰어가 개인키 경로만 지우는 대안 PR을 따로 내 달라고 요청해서 만들었습니다.
+    fix:
+      en: >-
+        A separate `key_to_type_specific_der_priv_bio()` calls `OPENSSL_clear_free()`; public keys and
+        parameters keep `OPENSSL_free()`. The #33426 test `test_type_specific_der_cleanse` fails when
+        the private key path does not clear.
+      ko: >-
+        개인키용 `key_to_type_specific_der_priv_bio()`를 따로 두어 `OPENSSL_clear_free()`로 해제하고,
+        공개키·매개변수는 `OPENSSL_free()`를 그대로 씁니다. #33426의 시험
+        `test_type_specific_der_cleanse`가 개인키 경로에서 지우지 않으면 실패합니다.
 
   - project: OpenSSL
     repo: openssl/openssl
