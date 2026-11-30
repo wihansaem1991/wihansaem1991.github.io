@@ -709,6 +709,25 @@
   },
   "url": "https://github.com/latchset/kryoptic/pull/597"
  },
+ "latchset/kryoptic#611": {
+  "approvals": [],
+  "live": {
+   "checks": {
+    "fail": 0,
+    "pass": 17,
+    "pending": 52
+   },
+   "ci_waiting": 0,
+   "draft": false,
+   "ended": null,
+   "first_response": null,
+   "last_response": null,
+   "opened": "2026-11-30",
+   "stage": "review"
+  },
+  "merge": null,
+  "url": "https://github.com/latchset/kryoptic/pull/611"
+ },
  "mitmproxy/mitmproxy#8548": {
   "approvals": [],
   "live": {
@@ -1157,7 +1176,7 @@
   "live": {
    "checks": {
     "fail": 0,
-    "pass": 1,
+    "pass": 96,
     "pending": 0
    },
    "ci_waiting": 0,
