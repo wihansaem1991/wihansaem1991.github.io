@@ -733,8 +733,8 @@
   "live": {
    "checks": {
     "fail": 0,
-    "pass": 15,
-    "pending": 54
+    "pass": 69,
+    "pending": 0
    },
    "ci_waiting": 0,
    "draft": false,
