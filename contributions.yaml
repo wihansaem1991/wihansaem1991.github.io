@@ -2515,6 +2515,50 @@ entries:
         커밋 네 개로, 검사를 기존 매개변수·점 검증 줄에 합치고, ECDH에 키 종류 검사를 넣고, X25519·X448 일반 파생의 저차점
         실패만 골라 매핑했습니다. 새 시험마다 수정을 되돌리면 실패합니다.
 
+  - project: Kryoptic
+    repo: latchset/kryoptic
+    pr: 615
+    title:
+      en: Return specific PKCS#11 errors for invalid RSA input
+      ko: 잘못된 RSA 입력에 알맞은 PKCS#11 오류 코드 돌려주기
+    type: bugfix
+    cve: null
+    cvss: null
+    status: open
+    submitted: 2026-12-01
+    defect:
+      en: >-
+        Invalid RSA input came back as `CKR_DEVICE_ERROR` or `CKR_GENERAL_ERROR`: an empty, even or 1 public
+        exponent at key generation, a PSS salt too long for the key, a plaintext longer than the padding allows,
+        and an OAEP label length without data. The `CKM_RSA_X_509` output length query failed on every call, so
+        callers that size their buffer first could not use raw RSA.
+      ko: >-
+        잘못된 RSA 입력이 `CKR_DEVICE_ERROR`나 `CKR_GENERAL_ERROR`로 돌아왔습니다. 키 생성 때 비었거나 짝수이거나 1인
+        공개 지수, 키에 안 들어가는 PSS 솔트 길이, 패딩 한계를 넘는 평문, 데이터 없이 길이만 있는 OAEP 레이블이
+        그랬습니다. `CKM_RSA_X_509`는 출력 길이를 묻는 호출이 늘 실패해서, 버퍼 크기를 먼저 묻는 호출자는 raw RSA를
+        쓸 수 없었습니다.
+    background:
+      en: >-
+        RFC 8017 (PKCS #1 v2.2) limits for EMSA-PSS (sLen <= emLen - hLen - 2) and RSAES-OAEP / PKCS1-v1_5
+        message lengths, and the PKCS#11 3.2 return values and NULL-buffer length query convention.
+      ko: >-
+        RFC 8017(PKCS #1 v2.2)의 EMSA-PSS 솔트 한계(sLen <= emLen - hLen - 2)와 RSAES-OAEP·PKCS1-v1_5 메시지 길이
+        한계, PKCS#11 3.2 반환 코드와 출력 버퍼 없이 길이를 묻는 관례를 바탕으로 했습니다.
+    found_by:
+      en: >-
+        The same malformed-parameter sweep as #611; the OAEP label case came from applying a #611 review comment
+        to the RSA code.
+      ko: >-
+        #611과 같은 잘못된 매개변수 측정 도구로 찾았고, OAEP 레이블 건은 #611 리뷰 지적을 RSA 코드에 옮겨 찾았습니다.
+    fix:
+      en: >-
+        Five commits fold each check into the existing size or parameter check and add the missing mechanism to
+        the length query. Each new test fails without its fix. An overlapping OAEP underflow fix was left to the
+        open PR that already carries it.
+      ko: >-
+        커밋 다섯 개로 각 검사를 기존 크기·매개변수 검사 줄에 합치고, 길이 질의에 빠진 메커니즘을 넣었습니다. 새 시험마다
+        수정을 되돌리면 실패합니다. 같은 줄을 이미 고친 열린 PR이 있는 OAEP 뺄셈 넘침은 그쪽에 맡겼습니다.
+
 # Repositories being audited now, shown in the "Repositories" tab in this order. about: what the
 # project is; focus: what I look at there. The pull request counts per stage come from `entries`.
 # `link` replaces the GitHub address (OpenVPN: the Gerrit query); `status` is shown only when the
