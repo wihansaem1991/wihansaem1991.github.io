@@ -2478,7 +2478,7 @@ entries:
     type: bugfix
     cve: null
     cvss: null
-    status: open
+    status: approved
     submitted: 2026-11-30
     defect:
       en: >-
