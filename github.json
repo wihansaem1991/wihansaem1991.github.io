@@ -1299,13 +1299,13 @@
     "pass": 0,
     "pending": 0
    },
-   "ci_waiting": 2,
+   "ci_waiting": 0,
    "draft": false,
    "ended": null,
    "first_response": "2026-11-03",
    "last_response": "2026-11-03",
    "opened": "2026-11-03",
-   "stage": "ci_approval"
+   "stage": "review"
   },
   "merge": null,
   "url": "https://github.com/schwabe/ics-openvpn/pull/1941"
