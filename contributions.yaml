@@ -654,7 +654,7 @@ entries:
     cvss: null
     status: approved
     submitted: 2026-10-29
-    decided: 2026-11-20
+    decided: 2026-12-05
     defect:
       en: >-
         When post-quantum private keys were encoded to or decoded from PKCS#8 DER, and when they were

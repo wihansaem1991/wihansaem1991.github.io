@@ -798,7 +798,13 @@
   "url": "https://github.com/open-quantum-safe/liboqs/pull/2665"
  },
  "open-quantum-safe/oqs-provider#861": {
-  "approvals": [],
+  "approvals": [
+   {
+    "by": "baentsch",
+    "date": "2026-12-05",
+    "url": "https://github.com/open-quantum-safe/oqs-provider/pull/861#pullrequestreview-6202365070"
+   }
+  ],
   "live": {
    "checks": {
     "fail": 0,
@@ -809,9 +815,9 @@
    "draft": false,
    "ended": null,
    "first_response": "2026-11-03",
-   "last_response": "2026-11-20",
+   "last_response": "2026-12-05",
    "opened": "2026-10-29",
-   "stage": "review"
+   "stage": "approved"
   },
   "merge": null,
   "url": "https://github.com/open-quantum-safe/oqs-provider/pull/861"
@@ -1026,7 +1032,7 @@
    "draft": false,
    "ended": null,
    "first_response": "2026-11-04",
-   "last_response": "2026-11-04",
+   "last_response": "2026-12-05",
    "opened": "2026-11-01",
    "stage": "approved_pending"
   },
