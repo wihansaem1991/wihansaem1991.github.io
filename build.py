@@ -328,6 +328,7 @@ def vuln_entry(v, lang):
         links = [ext(v["advisory"], "Advisory")] if v.get("advisory") else []
         if v.get("fix_pr") and v.get("repo"):
             links.append(ext(f'https://github.com/{v["repo"]}/pull/{v["fix_pr"]}', f'{t["ev"]["fix_pr"]} #{v["fix_pr"]}'))
+        if v.get("repo"):
             links += [f'{t["ev"]["landed"]} {c}' for c in commit_links(v, v["repo"])]
         if v.get("cve"):
             links.append(cve_cell(v["cve"], v.get("cvss")))
@@ -492,9 +493,14 @@ def verify_block(data, lang, ev):
             rows.append(f'<li><b>{text(proj)}</b> <a href="#{anchor(e)}">{text(pick(e["title"], lang))}</a>'
                         f'<span class="vl">{" · ".join(parts)}</span></li>')
     for v in data.get("vulnerabilities") or []:
-        if v.get("public") and v.get("fix_pr") and v.get("repo"):
-            parts = ([ext(f'https://github.com/{v["repo"]}/pull/{v["fix_pr"]}', f'{t["ev"]["fix_pr"]} #{v["fix_pr"]}')]
-                     + [f'{t["ev"]["landed"]} {c}' for c in commit_links(v, v["repo"])])
+        if v.get("public") and (v.get("fix_pr") or v.get("advisory") or v.get("commits")):
+            parts = [ext(v["advisory"], "Advisory")] if v.get("advisory") else []
+            if v.get("fix_pr") and v.get("repo"):
+                parts.append(ext(f'https://github.com/{v["repo"]}/pull/{v["fix_pr"]}', f'{t["ev"]["fix_pr"]} #{v["fix_pr"]}'))
+            if v.get("repo"):
+                parts += [f'{t["ev"]["landed"]} {c}' for c in commit_links(v, v["repo"])]
+            if v.get("cve"):
+                parts.append(cve_cell(v["cve"], v.get("cvss")))
             rows.append(f'<li><b>{text(v.get("project"))}</b> <a href="#{html.escape(v["label"])}">'
                         f'{text(pick(v.get("title"), lang))}</a><span class="vl">{" · ".join(parts)}</span></li>')
     links = "".join(f"<li>{ext(u, html.escape(l))}</li>" for l, u in t["verify_links"])
