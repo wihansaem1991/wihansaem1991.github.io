@@ -821,13 +821,16 @@
    },
    "ci_waiting": 0,
    "draft": false,
-   "ended": null,
+   "ended": "2026-12-08",
    "first_response": "2026-11-03",
-   "last_response": "2026-12-05",
+   "last_response": "2026-12-08",
    "opened": "2026-10-29",
-   "stage": "approved"
+   "stage": "merged"
   },
-  "merge": null,
+  "merge": {
+   "sha": "976b509599a3051910881a82269281aff32061be",
+   "url": "https://github.com/open-quantum-safe/oqs-provider/commit/976b509599a3051910881a82269281aff32061be"
+  },
   "url": "https://github.com/open-quantum-safe/oqs-provider/pull/861"
  },
  "openssl-projects/pkcs11-provider#813": {

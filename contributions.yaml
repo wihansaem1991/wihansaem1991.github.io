@@ -652,9 +652,9 @@ entries:
     type: hardening
     cve: null
     cvss: null
-    status: approved
+    status: merged
     submitted: 2026-10-29
-    decided: 2026-12-05
+    decided: 2026-12-08
     defect:
       en: >-
         When post-quantum private keys were encoded to or decoded from PKCS#8 DER, and when they were
