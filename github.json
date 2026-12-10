@@ -743,7 +743,13 @@
   "url": "https://github.com/latchset/kryoptic/pull/611"
  },
  "latchset/kryoptic#615": {
-  "approvals": [],
+  "approvals": [
+   {
+    "by": "simo5",
+    "date": "2026-12-09",
+    "url": "https://github.com/latchset/kryoptic/pull/615#pullrequestreview-6266041415"
+   }
+  ],
   "live": {
    "checks": {
     "fail": 0,
@@ -754,9 +760,9 @@
    "draft": false,
    "ended": null,
    "first_response": "2026-12-01",
-   "last_response": "2026-12-01",
+   "last_response": "2026-12-09",
    "opened": "2026-12-01",
-   "stage": "rereview"
+   "stage": "approved"
   },
   "merge": null,
   "url": "https://github.com/latchset/kryoptic/pull/615"
