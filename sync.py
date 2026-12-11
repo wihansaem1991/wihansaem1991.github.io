@@ -271,6 +271,9 @@ def main():
                         items[i] = set_field(block, "status", "public_pr")
                         changed.append(f'{v["label"]}: {v.get("status")} -> public_pr')
                     continue
+                if not a.get("ghsa"):
+                    # mail reports have no advisory to read; scripts/vr_mail_replies.sh tracks them
+                    continue
                 adv = gh("api", f"repos/{a['repo']}/security-advisories/{a['ghsa']}")
                 stage = ADVISORY_STAGE.get(adv.get("state"), adv.get("state"))
                 if stage != v.get("status"):
