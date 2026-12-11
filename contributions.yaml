@@ -2559,6 +2559,47 @@ entries:
         커밋 다섯 개로 각 검사를 기존 크기·매개변수 검사 줄에 합치고, 길이 질의에 빠진 메커니즘을 넣었습니다. 새 시험마다
         수정을 되돌리면 실패합니다. 같은 줄을 이미 고친 열린 PR이 있는 OAEP 뺄셈 넘침은 그쪽에 맡겼습니다.
 
+  - project: libssh2
+    repo: libssh2/libssh2
+    pr: 2762
+    title:
+      en: Zero-pad the ECDH secret in the ML-KEM/NIST-curve hybrid key exchanges
+      ko: ML-KEM·NIST 곡선 하이브리드 키 교환에서 ECDH 비밀을 고정 길이로 맞춤
+    type: bugfix
+    cve: null
+    cvss: null
+    status: open
+    submitted: 2026-12-11
+    decided: null
+    defect:
+      en: >-
+        `mlkem768nistp256-sha256` and `mlkem1024nistp384-sha384` hashed the ECDH half of the hybrid
+        secret without its leading zero bytes, so about 1 in 256 handshakes derived a different key from
+        the server and failed.
+      ko: >-
+        `mlkem768nistp256-sha256`·`mlkem1024nistp384-sha384`가 하이브리드 비밀의 ECDH 부분을 앞자리 0을 뺀 채 해시해서,
+        약 256번에 1번꼴로 서버와 다른 키를 만들어 접속에 실패했습니다.
+    background:
+      en: >-
+        The post-quantum hybrid key exchange specification (draft-ietf-sshm-mlkem-hybrid-kex section 2.4),
+        which fixes the ECDH secret at 32 or 48 bytes, and the same fix made earlier for the X25519 hybrid.
+      ko: >-
+        ECDH 비밀을 32·48바이트 고정 길이로 정한 양자내성 하이브리드 키 교환 규격(draft-ietf-sshm-mlkem-hybrid-kex
+        2.4절)과, 앞서 X25519 하이브리드에 들어간 같은 수정을 바탕으로 봤습니다.
+    found_by:
+      en: >-
+        A test SSH server that performs the real ML-KEM encapsulation and ECDH, run against libssh2 for
+        thousands of handshakes while fuzzing its key exchange.
+      ko: >-
+        실제 ML-KEM 캡슐화와 ECDH를 하는 시험용 SSH 서버로 libssh2 키 교환을 퍼징하면서 핸드셰이크 수천 번을 돌려 찾았습니다.
+    fix:
+      en: >-
+        Write the value right-aligned in a zeroed field of the curve size. On master 10/2000 (P-256) and
+        6/2000 (P-384) handshakes failed and 300/300 when the server forced a leading zero; with the fix, 0.
+      ko: >-
+        값을 곡선 크기의 0으로 채운 칸에 오른쪽 정렬로 씁니다. master는 P-256 2000번 중 10번, P-384 2000번 중 6번,
+        서버가 앞자리 0을 강제하면 300번 모두 실패했고, 수정 뒤에는 0번입니다.
+
 # Repositories being audited now, shown in the "Repositories" tab in this order. about: what the
 # project is; focus: what I look at there. The pull request counts per stage come from `entries`.
 # `link` replaces the GitHub address (OpenVPN: the Gerrit query); `status` is shown only when the
@@ -2720,6 +2761,14 @@ repos:
     focus:
       en: Wycheproof vectors run through the PKCS#11 API, checking both results and return codes
       ko: Wycheproof 벡터를 PKCS#11 API로 넣어 결과와 반환 코드를 함께 확인
+  - project: libssh2
+    repo: libssh2/libssh2
+    about:
+      en: SSH client library in C, used by curl, Git tooling and many products
+      ko: curl·Git 도구 등 여러 제품에 들어가는 C SSH 클라이언트 라이브러리
+    focus:
+      en: Handling of a malicious server's packets and key exchange, including the post-quantum hybrids
+      ko: 악성 서버의 패킷·키 교환 처리(양자내성 하이브리드 포함)
 
 vulnerabilities:
   - label: VR-1
