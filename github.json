@@ -767,6 +767,25 @@
   "merge": null,
   "url": "https://github.com/latchset/kryoptic/pull/615"
  },
+ "libssh2/libssh2#2762": {
+  "approvals": [],
+  "live": {
+   "checks": {
+    "fail": 0,
+    "pass": 88,
+    "pending": 0
+   },
+   "ci_waiting": 0,
+   "draft": false,
+   "ended": null,
+   "first_response": null,
+   "last_response": null,
+   "opened": "2026-12-11",
+   "stage": "review"
+  },
+  "merge": null,
+  "url": "https://github.com/libssh2/libssh2/pull/2762"
+ },
  "mitmproxy/mitmproxy#8548": {
   "approvals": [],
   "live": {
