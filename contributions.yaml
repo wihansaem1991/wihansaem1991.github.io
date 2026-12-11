@@ -2745,7 +2745,7 @@ vulnerabilities:
     repo: strongswan/strongswan
     advisory: https://strongswan.org/security/CVE-2026-132818.html
     commits:
-      - {branch: master, sha: 523a8ce9f4356b27cb8501fdfda9dab181adf708, credit: "Advisory credit: Hansaem Wi"}
+      - {branch: master, sha: 523a8ce9f4356b27cb8501fdfda9dab181adf708, credit: "Advisory credit: Hansaem Wi (independent report)"}
     title:
       en: Denial of service from unbounded RSA public key parameters (gmp/botan plugins)
       ko: 제한 없는 RSA 공개키 매개변수로 인한 서비스 거부 (gmp·botan 플러그인)
@@ -2934,6 +2934,26 @@ vulnerabilities:
     channel:
       en: GitHub private vulnerability report
       ko: GitHub 비공개 취약점 보고
+    status: triage
+    cve: null
+    cvss: null
+
+  - label: VR-11
+    public: false
+    submitted: 2026-12-11
+    channel:
+      en: GitHub private vulnerability report
+      ko: GitHub 비공개 취약점 보고
+    status: triage
+    cve: null
+    cvss: null
+
+  - label: VR-12
+    public: false
+    submitted: 2026-12-11
+    channel:
+      en: Maintainer private email
+      ko: 메인테이너 비공개 메일
     status: triage
     cve: null
     cvss: null
