@@ -1729,6 +1729,52 @@ entries:
 
   - project: tpm2-tss
     repo: tpm2-software/tpm2-tss
+    pr: 3220
+    title:
+      en: "policy: don't crash on policies that fail to deserialize"
+      ko: "policy: 해석에 실패한 정책 JSON에서 죽지 않게 고침"
+    type: bugfix
+    cve: null
+    cvss: null
+    status: open
+    submitted: 2026-12-13
+    defect:
+      en: >-
+        A malformed policy JSON crashed the process that called `Tss2_PolicyInit()` or `Fapi_Import()`.
+        When deserialization stopped part-way, the cleanup dereferenced members that were never filled in
+        (the branches of a POLICYOR element, the type of a policy authorization), and a JSON `null` used as a
+        boolean reached `strcasecmp(NULL, ...)`.
+      ko: >-
+        망가진 정책 JSON 하나로 `Tss2_PolicyInit()`·`Fapi_Import()`를 부른 프로세스가 죽었습니다. 해석이 중간에
+        멈추면 정리 코드가 아직 채워지지 않은 항목(POLICYOR의 갈래 목록, 정책 승인 항목의 type)을 읽었고,
+        불리언 자리에 JSON `null`이 오면 `strcasecmp(NULL, ...)`까지 갔습니다.
+    background:
+      en: >-
+        FAPI keeps TPM authorization policies (PolicyOR, PolicyAuthorize and so on) as JSON files that can be
+        imported from elsewhere, so the policy parser reads data that may come from another party.
+      ko: >-
+        FAPI는 TPM 권한 정책(PolicyOR, PolicyAuthorize 등)을 JSON 파일로 두고 다른 곳에서 가져오기도 합니다. 그래서
+        정책 해석기는 남이 준 데이터를 읽게 됩니다.
+    found_by:
+      en: >-
+        A new libFuzzer target for `Tss2_PolicyInit()` (there was no fuzzer for policy JSON), which hit the first
+        crash within seconds on the unpatched tree.
+      ko: >-
+        `Tss2_PolicyInit()`용 libFuzzer 퍼저를 새로 만들어 찾았습니다(정책 JSON 퍼저가 없었습니다). 수정 전 코드에서
+        몇 초 만에 첫 충돌이 나왔습니다.
+    fix:
+      en: >-
+        The cleanup skips members that were never set, and a JSON `null` is rejected as a boolean. The PR adds a
+        unit test with one policy per case (it segfaults on a gcc -O2 build without the fix) and the fuzzer.
+        Two of the three cases also appear in a maintainer's draft refactoring (#3167); this PR targets the
+        current code.
+      ko: >-
+        정리 코드가 채워지지 않은 항목을 건너뛰고, 불리언 자리의 JSON `null`은 거부합니다. 경우마다 정책 하나씩 담은
+        단위 시험(수정 전 gcc -O2 빌드에서 SEGV)과 퍼저를 함께 넣었습니다. 세 곳 중 두 곳은 메인테이너의 큰 리팩터링
+        초안(#3167)에도 있어, 이 PR은 지금 코드를 대상으로 합니다.
+
+  - project: tpm2-tss
+    repo: tpm2-software/tpm2-tss
     pr: 3198
     title:
       en: "mu: Accept a NULL offset in the TPMS_EMPTY marshalling functions"
