@@ -3088,3 +3088,12 @@ vulnerabilities:
     status: triage
     cve: null
     cvss: null
+  - label: VR-19
+    public: false
+    submitted: 2026-12-13
+    channel:
+      en: Project security email
+      ko: 프로젝트 보안 메일
+    status: triage
+    cve: null
+    cvss: null
