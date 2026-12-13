@@ -3044,3 +3044,12 @@ vulnerabilities:
     status: triage
     cve: null
     cvss: null
+  - label: VR-17
+    public: false
+    submitted: 2026-12-13
+    channel:
+      en: Project security team email (PGP)
+      ko: 프로젝트 보안팀 메일(PGP)
+    status: triage
+    cve: null
+    cvss: null
