@@ -1435,16 +1435,16 @@
   "live": {
    "checks": {
     "fail": 0,
-    "pass": 2,
+    "pass": 31,
     "pending": 0
    },
-   "ci_waiting": 7,
+   "ci_waiting": 0,
    "draft": false,
    "ended": null,
    "first_response": null,
    "last_response": null,
    "opened": "2026-12-13",
-   "stage": "ci_approval"
+   "stage": "review"
   },
   "merge": null,
   "url": "https://github.com/tpm2-software/tpm2-tss/pull/3220"
