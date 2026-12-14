@@ -1431,7 +1431,13 @@
   "url": "https://github.com/tpm2-software/tpm2-tss/pull/3198"
  },
  "tpm2-software/tpm2-tss#3220": {
-  "approvals": [],
+  "approvals": [
+   {
+    "by": "moritzbuhl",
+    "date": "2026-12-14",
+    "url": "https://github.com/tpm2-software/tpm2-tss/pull/3220#pullrequestreview-6327465049"
+   }
+  ],
   "live": {
    "checks": {
     "fail": 0,
@@ -1441,10 +1447,10 @@
    "ci_waiting": 0,
    "draft": false,
    "ended": null,
-   "first_response": null,
-   "last_response": null,
+   "first_response": "2026-12-14",
+   "last_response": "2026-12-14",
    "opened": "2026-12-13",
-   "stage": "review"
+   "stage": "approved"
   },
   "merge": null,
   "url": "https://github.com/tpm2-software/tpm2-tss/pull/3220"
