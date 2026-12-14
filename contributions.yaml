@@ -3014,14 +3014,61 @@ vulnerabilities:
     cvss: null
 
   - label: VR-11
-    public: false
+    public: true
+    project: node-forge
     submitted: 2026-12-11
     channel:
       en: GitHub private vulnerability report
       ko: GitHub 비공개 취약점 보고
-    status: closed
+    status: published
     cve: null
     cvss: null
+    repo: digitalbazaar/forge
+    advisory: https://github.com/digitalbazaar/forge/security/advisories/GHSA-fmgx-xj44-xhxr
+    commits:
+      - {branch: main, sha: 9884633e68ff7f665153d7441db0a00133c110d8, credit: "Advisory credit (GHSA-fmgx-xj44-xhxr, high): Hansaem Wi, reporter"}
+      - {branch: main, sha: d9128d8da3a79872d39dd94b3e4d7eb799c1842e, credit: "Same release (1.4.5): public exponent checks"}
+    title:
+      en: Denial of service from RSA public keys of any size (pure-JS modular exponentiation)
+      ko: 크기 제한 없는 RSA 공개키로 인한 서비스 거부 (순수 JS 모듈러 거듭제곱)
+    defect:
+      en: >-
+        forge computed `x^e mod n` for every RSA public-key operation without bounding the size of
+        the modulus or the public exponent. Both come from untrusted input during certificate chain
+        verification and TLS, so one ~9 KB certificate chain blocked the Node.js event loop for about
+        21 seconds (16384-bit modulus and exponent), and an ~18 KB chain for over 15 minutes.
+      ko: >-
+        forge가 RSA 공개키 연산마다 모듈러스와 공개 지수 크기를 제한하지 않고 `x^e mod n`을 계산했습니다.
+        둘 다 인증서 체인 검증과 TLS에서 신뢰할 수 없는 입력으로 들어오므로, 약 9KB 인증서 체인 하나로
+        Node.js 이벤트 루프를 약 21초(16384비트 모듈러스·지수), 약 18KB 체인으로는 15분 넘게 멈출 수 있었습니다.
+    background:
+      en: >-
+        `verifyCertificateChain()` checks a leaf's signature with the next, still untrusted certificate's
+        key before that certificate is checked against the CA store, so no trusted key is needed. OpenSSL
+        rejects such keys before the exponentiation (16384-bit modulus limit, 64-bit exponent above 3072
+        bits); the report proposed the same limits. This drew on RSA and X.509 work.
+      ko: >-
+        `verifyCertificateChain()`은 아직 신뢰하지 않은 다음 인증서의 키로 리프 서명을 먼저 검증하므로 신뢰된
+        키가 없어도 닿습니다. OpenSSL은 거듭제곱 전에 이런 키를 거부하며(모듈러스 16384비트, 3072비트 초과 시
+        지수 64비트), 보고서도 같은 한도를 제안했습니다. RSA·X.509 경험을 썼습니다.
+    found_by:
+      en: >-
+        Reported privately through GitHub private vulnerability reporting on 2026-12-11 with a
+        proof-of-concept chain and measured timings. The maintainers had an earlier report of the same
+        issue, closed this one as a duplicate and added Hansaem Wi to the credits of the published advisory.
+      ko: >-
+        2026-12-11 GitHub 비공개 취약점 보고로 재현 체인과 측정 시간을 함께 냈습니다. 메인테이너가 먼저 받은 같은
+        보고가 있어 이 건은 중복으로 닫고, 공개된 권고의 크레딧에 Hansaem Wi를 추가했습니다.
+    fix:
+      en: >-
+        Fixed in forge 1.4.5 (commit `9884633e68`): public-key operations now apply OpenSSL's limits
+        (modulus at most 16384 bits, e smaller than n, e at most 64 bits above 3072 bits) before any
+        modular exponentiation, covering the large public exponent case from this report. Published as
+        GHSA-fmgx-xj44-xhxr (high) on 2026-12-14.
+      ko: >-
+        forge 1.4.5(커밋 `9884633e68`)에서 모듈러 거듭제곱 전에 OpenSSL과 같은 한도(모듈러스 16384비트 이하,
+        e < n, 3072비트 초과 시 e 64비트 이하)를 적용해 고쳤고, 이 보고의 거대 공개 지수 경우도 막습니다.
+        2026-12-14 GHSA-fmgx-xj44-xhxr(high)로 공개되었습니다.
 
   - label: VR-12
     public: false
