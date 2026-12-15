@@ -2655,7 +2655,7 @@ entries:
     type: bugfix
     cve: null
     cvss: null
-    status: approved
+    status: merged
     submitted: 2026-12-01
     defect:
       en: >-

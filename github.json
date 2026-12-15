@@ -758,13 +758,16 @@
    },
    "ci_waiting": 0,
    "draft": false,
-   "ended": null,
+   "ended": "2026-12-15",
    "first_response": "2026-12-01",
    "last_response": "2026-12-09",
    "opened": "2026-12-01",
-   "stage": "approved"
+   "stage": "merged"
   },
-  "merge": null,
+  "merge": {
+   "sha": "a476a262c960ce33690950ed12cb5d4f58b6eef7",
+   "url": "https://github.com/latchset/kryoptic/commit/a476a262c960ce33690950ed12cb5d4f58b6eef7"
+  },
   "url": "https://github.com/latchset/kryoptic/pull/615"
  },
  "libssh2/libssh2#2762": {
