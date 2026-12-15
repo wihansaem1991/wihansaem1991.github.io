@@ -1441,14 +1441,14 @@
   "live": {
    "checks": {
     "fail": 0,
-    "pass": 31,
+    "pass": 2,
     "pending": 0
    },
-   "ci_waiting": 0,
+   "ci_waiting": 7,
    "draft": false,
    "ended": null,
    "first_response": "2026-12-14",
-   "last_response": "2026-12-14",
+   "last_response": "2026-12-15",
    "opened": "2026-12-13",
    "stage": "approved"
   },
