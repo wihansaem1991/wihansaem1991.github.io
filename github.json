@@ -828,22 +828,31 @@
   "url": "https://github.com/mitmproxy/mitmproxy/pull/8548"
  },
  "open-quantum-safe/liboqs#2665": {
-  "approvals": [],
+  "approvals": [
+   {
+    "by": "owaldron",
+    "date": "2026-12-16",
+    "url": "https://github.com/open-quantum-safe/liboqs/pull/2665#pullrequestreview-6374521478"
+   }
+  ],
   "live": {
    "checks": {
-    "fail": 0,
-    "pass": 2,
+    "fail": 1,
+    "pass": 72,
     "pending": 0
    },
-   "ci_waiting": 1,
+   "ci_waiting": 0,
    "draft": false,
-   "ended": null,
+   "ended": "2026-12-16",
    "first_response": "2026-11-01",
-   "last_response": "2026-11-02",
+   "last_response": "2026-12-16",
    "opened": "2026-10-31",
-   "stage": "ci_approval"
+   "stage": "merged"
   },
-  "merge": null,
+  "merge": {
+   "sha": "c8a2e5fa9c0bbc3dc04162eef488fd393328d652",
+   "url": "https://github.com/open-quantum-safe/liboqs/commit/c8a2e5fa9c0bbc3dc04162eef488fd393328d652"
+  },
   "url": "https://github.com/open-quantum-safe/liboqs/pull/2665"
  },
  "open-quantum-safe/oqs-provider#861": {
@@ -1328,7 +1337,7 @@
   "live": {
    "checks": {
     "fail": 0,
-    "pass": 1,
+    "pass": 0,
     "pending": 0
    },
    "ci_waiting": 0,

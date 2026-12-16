@@ -1271,9 +1271,9 @@ entries:
     type: test
     cve: null
     cvss: null
-    status: approved
+    status: merged
     submitted: 2026-10-31
-    decided: 2026-11-02
+    decided: 2026-12-16
     defect:
       en: >-
         liboqs's test harness rejected ML-DSA signatures of the wrong length, and contexts longer than
@@ -1308,6 +1308,14 @@ entries:
         ML-DSA도 바로 옆 SLH-DSA 분기처럼 잘못된 hex 입력만 거르고 나머지는 라이브러리로 넘깁니다. 이제 연결
         코드의 길이 검사를 끄면 세 매개변수 집합 모두 Wycheproof 시험이 실패합니다.
 
+    review:
+      en: >-
+        Approved by Owen Waldron (the Wycheproof reviewer the maintainer tagged) and merged after the branch was
+        brought up to date with main's clang-format switch; he noted the one failing CI job came from a stale CBOM
+        on main, not from this change.
+      ko: >-
+        메인테이너가 지목한 Wycheproof 담당 Owen Waldron이 승인했고, main의 clang-format 전환에 맞춰 가지를 갱신한 뒤
+        머지됐습니다. 실패한 CI 하나는 이 변경이 아니라 main의 오래된 CBOM 때문이라고 짚었습니다.
   - project: pkcs11-provider
     repo: openssl-projects/pkcs11-provider
     pr: 814
