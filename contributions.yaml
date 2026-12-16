@@ -2755,8 +2755,9 @@ entries:
     type: bugfix
     cve: null
     cvss: null
-    status: open
+    status: approved
     submitted: 2026-12-16
+    decided: 2026-12-16
     defect:
       en: >-
         On master, the fix for CVE-2026-84790 dropped `ASN1_STRFLGS_ESC_CTRL` from `x509_get_subject()` so
@@ -2792,6 +2793,13 @@ entries:
         `ESC_CTRL`을 넣어 다시 찍습니다. 새 단위 시험은 OpenSSL·Mbed TLS 두 백엔드 모두에서 `CN=line1\0D\0Aline2`를
         기대하고, 수정을 되돌리면 실패합니다.
 
+    review:
+      en: >-
+        Approved (Code-Review +2) by Max Fillinger, who wrote the original CVE-2026-84790 fix: the new test passes
+        with both OpenSSL and Mbed TLS.
+      ko: >-
+        원래 CVE-2026-84790 수정을 쓴 Max Fillinger가 승인했습니다(Code-Review +2). 새 시험이 OpenSSL과 Mbed TLS
+        둘 다에서 통과한다고 확인했습니다.
 repos:
   - project: OpenSSL
     repo: openssl/openssl
