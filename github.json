@@ -1457,10 +1457,10 @@
   "live": {
    "checks": {
     "fail": 0,
-    "pass": 2,
+    "pass": 31,
     "pending": 0
    },
-   "ci_waiting": 7,
+   "ci_waiting": 0,
    "draft": false,
    "ended": null,
    "first_response": "2026-12-14",
