@@ -2737,6 +2737,53 @@ entries:
 # repository has no entries.
 # Never list a repository that only has a private vulnerability report: that would name it.
 
+  - project: OpenVPN
+    repo: OpenVPN/openvpn
+    pr: 2441
+    gerrit: https://gerrit.openvpn.net/c/openvpn/+/2441
+    title:
+      en: Escape control characters in the OpenSSL certificate subject again
+      ko: OpenSSL 인증서 주체 문자열의 제어문자 이스케이프 되살리기
+    type: bugfix
+    cve: null
+    cvss: null
+    status: open
+    submitted: 2026-12-16
+    defect:
+      en: >-
+        On master, the fix for CVE-2026-84790 dropped `ASN1_STRFLGS_ESC_CTRL` from `x509_get_subject()` so
+        that embedded null bytes reach the new check. Other control characters stopped being escaped too: a CR
+        or LF in the subject of a certificate presented during the TLS handshake went verbatim into the
+        `VERIFY ERROR` log line and to the management interface (`>LOG:`), where it starts a new line.
+      ko: >-
+        master에서 CVE-2026-84790 수정이 NUL 바이트를 새 검사에 걸리게 하려고 `x509_get_subject()`의
+        `ASN1_STRFLGS_ESC_CTRL`을 뺐습니다. 그 바람에 다른 제어문자도 이스케이프되지 않아, TLS 핸드셰이크에서 상대가 낸
+        인증서 주체의 CR·LF가 `VERIFY ERROR` 로그 줄과 관리 인터페이스(`>LOG:`)에 그대로 들어가 새 줄을 열었습니다.
+    background:
+      en: >-
+        How OpenSSL's `X509_NAME_print_ex()` flags (RFC 2253 escaping vs. control-character escaping) interact
+        with a null-byte check, and the release branches' backport of the same CVE fix, which already printed
+        the subject twice to keep both.
+      ko: >-
+        OpenSSL `X509_NAME_print_ex()` 플래그(RFC 2253 이스케이프와 제어문자 이스케이프)가 NUL 바이트 검사와 어떻게
+        부딪히는지, 그리고 같은 CVE 수정을 옛 판 가지에 옮길 때 이미 두 번 출력해 둘 다 지킨 방식을 바탕으로 했습니다.
+    found_by:
+      en: >-
+        Reading recent security fixes for gaps they left: a self-signed certificate with CR/LF in its CN, sent
+        by an unauthenticated TLS peer, reproduced the raw line break in the server log and on `>LOG:`.
+      ko: >-
+        최근 보안 수정이 남긴 틈을 읽다가 찾았습니다. 인증 전 TLS 상대가 CN에 CR·LF를 넣은 자체 서명 인증서를 보내면 서버
+        로그와 `>LOG:`에 줄바꿈이 그대로 찍히는 것을 재현했습니다.
+    fix:
+      en: >-
+        Port the two-pass approach of release/2.7 and release/2.6 to master: print once without
+        `ESC_CTRL` to look for null bytes, then again with it for the result. A new unit test expects
+        `CN=line1\0D\0Aline2` from both the OpenSSL and the Mbed TLS backend and fails without the fix.
+      ko: >-
+        release/2.7·2.6의 두 번 출력 방식을 master로 옮겼습니다. `ESC_CTRL` 없이 한 번 찍어 NUL 바이트를 찾고, 결과는
+        `ESC_CTRL`을 넣어 다시 찍습니다. 새 단위 시험은 OpenSSL·Mbed TLS 두 백엔드 모두에서 `CN=line1\0D\0Aline2`를
+        기대하고, 수정을 되돌리면 실패합니다.
+
 repos:
   - project: OpenSSL
     repo: openssl/openssl

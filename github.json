@@ -311,6 +311,25 @@
   "merge": null,
   "url": "https://gerrit.openvpn.net/c/openvpn/+/2079"
  },
+ "OpenVPN/openvpn#2441": {
+  "approvals": [],
+  "live": {
+   "checks": {
+    "fail": 0,
+    "pass": 0,
+    "pending": 0
+   },
+   "ci_waiting": 0,
+   "draft": false,
+   "ended": null,
+   "first_response": null,
+   "last_response": null,
+   "opened": "2026-12-16",
+   "stage": "review"
+  },
+  "merge": null,
+  "url": "https://gerrit.openvpn.net/c/openvpn/+/2441"
+ },
  "RustCrypto/AEADs#894": {
   "approvals": [],
   "live": {
@@ -809,26 +828,20 @@
   "url": "https://github.com/mitmproxy/mitmproxy/pull/8548"
  },
  "open-quantum-safe/liboqs#2665": {
-  "approvals": [
-   {
-    "by": "owaldron",
-    "date": "2026-11-02",
-    "url": "https://github.com/open-quantum-safe/liboqs/pull/2665#pullrequestreview-5743916795"
-   }
-  ],
+  "approvals": [],
   "live": {
    "checks": {
     "fail": 0,
     "pass": 2,
     "pending": 0
    },
-   "ci_waiting": 0,
+   "ci_waiting": 1,
    "draft": false,
    "ended": null,
    "first_response": "2026-11-01",
    "last_response": "2026-11-02",
    "opened": "2026-10-31",
-   "stage": "approved"
+   "stage": "ci_approval"
   },
   "merge": null,
   "url": "https://github.com/open-quantum-safe/liboqs/pull/2665"
