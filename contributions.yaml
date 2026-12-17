@@ -3204,7 +3204,7 @@ vulnerabilities:
     channel:
       en: Project security email
       ko: 프로젝트 보안 메일
-    status: triage
+    status: closed
     cve: null
     cvss: null
   - label: VR-20
@@ -3222,7 +3222,7 @@ vulnerabilities:
     channel:
       en: Project security email
       ko: 프로젝트 보안 메일
-    status: triage
+    status: closed
     cve: null
     cvss: null
   - label: VR-22
