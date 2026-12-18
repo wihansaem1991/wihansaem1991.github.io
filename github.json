@@ -805,13 +805,16 @@
    },
    "ci_waiting": 0,
    "draft": false,
-   "ended": null,
-   "first_response": null,
-   "last_response": null,
+   "ended": "2026-12-18",
+   "first_response": "2026-12-18",
+   "last_response": "2026-12-18",
    "opened": "2026-12-11",
-   "stage": "review"
+   "stage": "merged"
   },
-  "merge": null,
+  "merge": {
+   "sha": "b3c04ffb4b1c43783435e649350ab1de747f0bc7",
+   "url": "https://github.com/libssh2/libssh2/commit/b3c04ffb4b1c43783435e649350ab1de747f0bc7"
+  },
   "url": "https://github.com/libssh2/libssh2/pull/2762"
  },
  "mitmproxy/mitmproxy#8548": {

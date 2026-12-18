@@ -2707,9 +2707,9 @@ entries:
     type: bugfix
     cve: null
     cvss: null
-    status: open
+    status: merged
     submitted: 2026-12-11
-    decided: null
+    decided: 2026-12-18
     defect:
       en: >-
         `mlkem768nistp256-sha256` and `mlkem1024nistp384-sha384` hashed the ECDH half of the hybrid
