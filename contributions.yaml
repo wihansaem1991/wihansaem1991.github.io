@@ -2738,6 +2738,9 @@ entries:
       ko: >-
         값을 곡선 크기의 0으로 채운 칸에 오른쪽 정렬로 씁니다. master는 P-256 2000번 중 10번, P-384 2000번 중 6번,
         서버가 앞자리 0을 강제하면 300번 모두 실패했고, 수정 뒤에는 0번입니다.
+    review:
+      en: Merged unchanged by maintainer Will Cosgrove one week after submission.
+      ko: 메인테이너 Will Cosgrove가 제출 일주일 만에 고치지 않고 그대로 머지했습니다.
 
 # Repositories being audited now, shown in the "Repositories" tab in this order. about: what the
 # project is; focus: what I look at there. The pull request counts per stage come from `entries`.
