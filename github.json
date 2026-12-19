@@ -337,7 +337,13 @@
   "url": "https://gerrit.openvpn.net/c/openvpn/+/2441"
  },
  "OpenVPN/openvpn#2447": {
-  "approvals": [],
+  "approvals": [
+   {
+    "by": "Răzvan Cojocaru",
+    "date": "2026-12-19",
+    "url": "https://gerrit.openvpn.net/c/openvpn/+/2447"
+   }
+  ],
   "live": {
    "checks": {
     "fail": 0,
@@ -347,10 +353,10 @@
    "ci_waiting": 0,
    "draft": false,
    "ended": null,
-   "first_response": null,
-   "last_response": null,
+   "first_response": "2026-12-19",
+   "last_response": "2026-12-19",
    "opened": "2026-12-19",
-   "stage": "review"
+   "stage": "approved"
   },
   "merge": null,
   "url": "https://gerrit.openvpn.net/c/openvpn/+/2447"
@@ -366,8 +372,8 @@
    "ci_waiting": 0,
    "draft": false,
    "ended": null,
-   "first_response": null,
-   "last_response": null,
+   "first_response": "2026-12-19",
+   "last_response": "2026-12-19",
    "opened": "2026-12-19",
    "stage": "review"
   },
@@ -375,7 +381,13 @@
   "url": "https://gerrit.openvpn.net/c/openvpn/+/2448"
  },
  "OpenVPN/openvpn#2449": {
-  "approvals": [],
+  "approvals": [
+   {
+    "by": "Răzvan Cojocaru",
+    "date": "2026-12-19",
+    "url": "https://gerrit.openvpn.net/c/openvpn/+/2449"
+   }
+  ],
   "live": {
    "checks": {
     "fail": 0,
@@ -385,16 +397,22 @@
    "ci_waiting": 0,
    "draft": false,
    "ended": null,
-   "first_response": null,
-   "last_response": null,
+   "first_response": "2026-12-19",
+   "last_response": "2026-12-19",
    "opened": "2026-12-19",
-   "stage": "review"
+   "stage": "approved"
   },
   "merge": null,
   "url": "https://gerrit.openvpn.net/c/openvpn/+/2449"
  },
  "OpenVPN/openvpn#2450": {
-  "approvals": [],
+  "approvals": [
+   {
+    "by": "Răzvan Cojocaru",
+    "date": "2026-12-19",
+    "url": "https://gerrit.openvpn.net/c/openvpn/+/2450"
+   }
+  ],
   "live": {
    "checks": {
     "fail": 0,
@@ -404,10 +422,10 @@
    "ci_waiting": 0,
    "draft": false,
    "ended": null,
-   "first_response": null,
-   "last_response": null,
+   "first_response": "2026-12-19",
+   "last_response": "2026-12-19",
    "opened": "2026-12-19",
-   "stage": "review"
+   "stage": "approved"
   },
   "merge": null,
   "url": "https://gerrit.openvpn.net/c/openvpn/+/2450"
