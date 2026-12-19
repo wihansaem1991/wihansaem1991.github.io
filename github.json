@@ -336,6 +336,82 @@
   "merge": null,
   "url": "https://gerrit.openvpn.net/c/openvpn/+/2441"
  },
+ "OpenVPN/openvpn#2447": {
+  "approvals": [],
+  "live": {
+   "checks": {
+    "fail": 0,
+    "pass": 0,
+    "pending": 0
+   },
+   "ci_waiting": 0,
+   "draft": false,
+   "ended": null,
+   "first_response": null,
+   "last_response": null,
+   "opened": "2026-12-19",
+   "stage": "review"
+  },
+  "merge": null,
+  "url": "https://gerrit.openvpn.net/c/openvpn/+/2447"
+ },
+ "OpenVPN/openvpn#2448": {
+  "approvals": [],
+  "live": {
+   "checks": {
+    "fail": 0,
+    "pass": 0,
+    "pending": 0
+   },
+   "ci_waiting": 0,
+   "draft": false,
+   "ended": null,
+   "first_response": null,
+   "last_response": null,
+   "opened": "2026-12-19",
+   "stage": "review"
+  },
+  "merge": null,
+  "url": "https://gerrit.openvpn.net/c/openvpn/+/2448"
+ },
+ "OpenVPN/openvpn#2449": {
+  "approvals": [],
+  "live": {
+   "checks": {
+    "fail": 0,
+    "pass": 0,
+    "pending": 0
+   },
+   "ci_waiting": 0,
+   "draft": false,
+   "ended": null,
+   "first_response": null,
+   "last_response": null,
+   "opened": "2026-12-19",
+   "stage": "review"
+  },
+  "merge": null,
+  "url": "https://gerrit.openvpn.net/c/openvpn/+/2449"
+ },
+ "OpenVPN/openvpn#2450": {
+  "approvals": [],
+  "live": {
+   "checks": {
+    "fail": 0,
+    "pass": 0,
+    "pending": 0
+   },
+   "ci_waiting": 0,
+   "draft": false,
+   "ended": null,
+   "first_response": null,
+   "last_response": null,
+   "opened": "2026-12-19",
+   "stage": "review"
+  },
+  "merge": null,
+  "url": "https://gerrit.openvpn.net/c/openvpn/+/2450"
+ },
  "RustCrypto/AEADs#894": {
   "approvals": [],
   "live": {
@@ -864,6 +940,25 @@
   },
   "url": "https://github.com/open-quantum-safe/liboqs/pull/2665"
  },
+ "open-quantum-safe/liboqs#2794": {
+  "approvals": [],
+  "live": {
+   "checks": {
+    "fail": 0,
+    "pass": 73,
+    "pending": 0
+   },
+   "ci_waiting": 0,
+   "draft": false,
+   "ended": null,
+   "first_response": null,
+   "last_response": null,
+   "opened": "2026-12-19",
+   "stage": "review"
+  },
+  "merge": null,
+  "url": "https://github.com/open-quantum-safe/liboqs/pull/2794"
+ },
  "open-quantum-safe/oqs-provider#861": {
   "approvals": [
    {
@@ -1340,6 +1435,25 @@
    "url": "https://github.com/p11-glue/p11-kit/commit/11f5fc4cb93859afeb90acfd031de257d2aaa6c2"
   },
   "url": "https://github.com/p11-glue/p11-kit/pull/797"
+ },
+ "pq-code-package/slhdsa-c#67": {
+  "approvals": [],
+  "live": {
+   "checks": {
+    "fail": 0,
+    "pass": 2,
+    "pending": 0
+   },
+   "ci_waiting": 2,
+   "draft": false,
+   "ended": null,
+   "first_response": null,
+   "last_response": null,
+   "opened": "2026-12-19",
+   "stage": "ci_approval"
+  },
+  "merge": null,
+  "url": "https://github.com/pq-code-package/slhdsa-c/pull/67"
  },
  "randombit/botan#6082": {
   "approvals": [],
