@@ -2935,6 +2935,70 @@ entries:
         Clear the parsed arguments before `gc_free()` and the receive buffer before returning: the freed block with the password goes to zero.
       ko: >-
         `gc_free()` 앞에서 쪼갠 인자를, 돌아가기 전에 수신 버퍼를 지웠습니다. 비밀번호가 담긴 해제 블록이 0개가 됩니다.
+  - project: liboqs
+    repo: open-quantum-safe/liboqs
+    pr: 2794
+    title:
+      en: "Enable constant-time testing for SLH-DSA"
+      ko: "SLH-DSA 상수 시간 시험 켜기"
+    type: test
+    cve: null
+    cvss: null
+    status: open
+    submitted: 2026-12-19
+    decided: null
+    defect:
+      en: >-
+        The constant-time test skipped every SLH-DSA (FIPS 205) variant and suppressed all of its functions, so the standard hash-based signature was never checked; run without the suppression it reported 26,092 Valgrind errors.
+      ko: >-
+        상수 시간 시험이 SLH-DSA(FIPS 205)의 모든 변형을 건너뛰고 함수 전체를 억제해, 표준 해시 기반 서명이 한 번도 검사되지 않았습니다. 억제 없이 돌리면 Valgrind 오류가 26,092건 나왔습니다.
+    background:
+      en: >-
+        Constant-time verification as in FIPS 140-3 / KCMVP side-channel review: mark secrets as undefined, declassify values that are public by design (FIPS 205), and keep a positive control.
+      ko: >-
+        FIPS 140-3·KCMVP 부채널 검토 방식의 상수 시간 검증입니다. 비밀은 정의되지 않은 값으로 표시하고, 설계상 공개되는 값(FIPS 205)만 표시를 풀며, 양성 대조를 함께 둡니다.
+    found_by:
+      en: >-
+        Ran liboqs' constant-time test for SLH-DSA without its blanket suppression under clang MemorySanitizer (origin tracking) and Valgrind memcheck, then traced each report back to where the value was marked secret.
+      ko: >-
+        liboqs 상수 시간 시험을 SLH-DSA 전체 억제 없이 clang MemorySanitizer(출처 추적)와 Valgrind memcheck로 돌리고, 보고마다 비밀 표시가 생긴 곳까지 거슬러 올라갔습니다.
+    fix:
+      en: >-
+        All reports were public values marked secret: enable slhdsa-c's declassification in CT builds, declassify PK.seed after the RBG call, and declassify the test's context string. 26,092 → 0 for all variants tried, a branch on SK.seed is still caught, and named SLH-DSA variants are now tested.
+      ko: >-
+        보고는 모두 비밀로 표시된 공개값이었습니다. 상수 시간 빌드에서 slhdsa-c의 표시 해제를 켜고, 난수에서 나온 PK.seed와 시험의 문맥 문자열 표시를 풀었습니다. 시험한 모든 변형이 26,092건에서 0건이 됐고, SK.seed 분기는 여전히 잡히며, 이름을 준 SLH-DSA 변형은 이제 시험됩니다.
+  - project: slhdsa-c
+    repo: pq-code-package/slhdsa-c
+    pr: 67
+    title:
+      en: "Declassify PK.seed in slh_keygen() for constant-time testing"
+      ko: "상수 시간 시험을 위해 slh_keygen()에서 PK.seed 표시 풀기"
+    type: hardening
+    cve: null
+    cvss: null
+    status: open
+    submitted: 2026-12-19
+    decided: null
+    defect:
+      en: >-
+        slh_keygen() draws PK.seed together with the secret seeds from one RBG call, so callers that mark RBG output secret saw every signature's digest and tree indices as secret.
+      ko: >-
+        slh_keygen()이 PK.seed를 비밀 시드와 함께 한 번의 난수 호출로 받아, 난수 출력을 비밀로 표시하는 호출자에게는 모든 서명의 다이제스트와 트리 인덱스가 비밀로 보였습니다.
+    background:
+      en: >-
+        Constant-time verification as in FIPS 140-3 / KCMVP side-channel review: mark secrets as undefined, declassify values that are public by design (FIPS 205), and keep a positive control.
+      ko: >-
+        FIPS 140-3·KCMVP 부채널 검토 방식의 상수 시간 검증입니다. 비밀은 정의되지 않은 값으로 표시하고, 설계상 공개되는 값(FIPS 205)만 표시를 풀며, 양성 대조를 함께 둡니다.
+    found_by:
+      en: >-
+        Ran liboqs' constant-time test for SLH-DSA without its blanket suppression under clang MemorySanitizer (origin tracking) and Valgrind memcheck, then traced each report back to where the value was marked secret.
+      ko: >-
+        liboqs 상수 시간 시험을 SLH-DSA 전체 억제 없이 clang MemorySanitizer(출처 추적)와 Valgrind memcheck로 돌리고, 보고마다 비밀 표시가 생긴 곳까지 거슬러 올라갔습니다.
+    fix:
+      en: >-
+        Declassify PK.seed right after it is drawn, next to the existing declassification points; the project's own CT test still passes 48/48.
+      ko: >-
+        PK.seed를 받은 직후 기존 표시 해제 지점들과 같은 방식으로 표시를 풀었습니다. 이 저장소 자체 상수 시간 시험은 그대로 48/48 통과합니다.
 repos:
   - project: OpenSSL
     repo: openssl/openssl
@@ -3017,6 +3081,14 @@ repos:
     focus:
       en: Signature verification with Wycheproof vectors and wrong lengths
       ko: 서명 검증에 Wycheproof 벡터·잘못된 길이 넣기
+  - project: slhdsa-c
+    repo: pq-code-package/slhdsa-c
+    about:
+      en: Post-Quantum Cryptography Alliance's C implementation of SLH-DSA (FIPS 205), with CBMC proofs; used by liboqs
+      ko: PQCA가 만든 SLH-DSA(FIPS 205) C 구현(CBMC 증명 포함), liboqs가 가져다 씀
+    focus:
+      en: Constant-time verification of signing and key generation
+      ko: 서명·키 생성의 상수 시간 검증
   - project: oqs-provider
     repo: open-quantum-safe/oqs-provider
     about:
