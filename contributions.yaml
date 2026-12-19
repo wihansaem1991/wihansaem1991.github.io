@@ -2803,6 +2803,138 @@ entries:
       ko: >-
         원래 CVE-2026-84790 수정을 쓴 Max Fillinger가 승인했습니다(Code-Review +2). 새 시험이 OpenSSL과 Mbed TLS
         둘 다에서 통과한다고 확인했습니다.
+  - project: OpenVPN
+    repo: OpenVPN/openvpn
+    pr: 2447
+    gerrit: https://gerrit.openvpn.net/c/openvpn/+/2447
+    title:
+      en: "ssl_openssl: Have OpenSSL clear the received control channel plaintext"
+      ko: "ssl_openssl: 받은 제어 채널 평문을 OpenSSL이 지우게 하기"
+    type: hardening
+    cve: null
+    cvss: null
+    status: open
+    submitted: 2026-12-19
+    decided: null
+    defect:
+      en: >-
+        OpenSSL kept the received control channel plaintext (passwords, auth tokens, key method 2 material) in its record buffers and freed them uncleared; on a server every authenticating client's password was left in freed memory.
+      ko: >-
+        OpenSSL이 받은 제어 채널 평문(비밀번호, auth-token, key method 2 재료)을 레코드 버퍼에 둔 채 지우지 않고 해제해, 서버에서는 인증하는 모든 클라이언트의 비밀번호가 해제된 메모리에 남았습니다.
+    background:
+      en: >-
+        Zeroisation of critical security parameters (ISO/IEC 19790, FIPS 140-3, KCMVP), applied to user credentials as well as keys, and matched to the project's own precedents.
+      ko: >-
+        핵심 보안 매개변수 제로화 요건(ISO/IEC 19790, FIPS 140-3·KCMVP)을 키뿐 아니라 사용자 자격 증명에도 적용하고, 프로젝트 안의 선례에 맞췄습니다.
+    found_by:
+      en: >-
+        A freed-block scan (LD_PRELOAD free() hook) over real client/server runs with marked passwords, a key passphrase and tls-crypt-v2 keys, in five scenarios: credential file, management interface, --askpass, key files and an inline config.
+      ko: >-
+        표시를 넣은 비밀번호·키 암호·tls-crypt-v2 키로 실제 클라이언트·서버를 돌리며 해제 블록을 검사했습니다(LD_PRELOAD free() 후킹). 시나리오는 자격 증명 파일·관리 인터페이스·--askpass·키 파일·인라인 설정 다섯 가지입니다.
+    fix:
+      en: >-
+        Set `SSL_OP_CLEANSE_PLAINTEXT` (OpenSSL 3.0+). Per run the server's three record buffers with the password, and 10 to 12 blocks that reused them, go to zero.
+      ko: >-
+        `SSL_OP_CLEANSE_PLAINTEXT`(OpenSSL 3.0 이상)를 켰습니다. 회차마다 서버에서 비밀번호를 담은 레코드 버퍼 3개와 그 자리를 다시 쓴 블록 10~12개가 0개가 됩니다.
+  - project: OpenVPN
+    repo: OpenVPN/openvpn
+    pr: 2448
+    gerrit: https://gerrit.openvpn.net/c/openvpn/+/2448
+    title:
+      en: "Read credential, key and config files without stdio buffering"
+      ko: "자격 증명·키·설정 파일을 stdio 버퍼 없이 읽기"
+    type: hardening
+    cve: null
+    cvss: null
+    status: open
+    submitted: 2026-12-19
+    decided: null
+    defect:
+      en: >-
+        `fclose()` freed the stdio buffer uncleared, leaving the --auth-user-pass password, the --askpass passphrase, tls-crypt-v2 keys and inline config credentials in freed memory.
+      ko: >-
+        `fclose()`가 stdio 버퍼를 지우지 않고 해제해, --auth-user-pass 비밀번호, --askpass 암호, tls-crypt-v2 키, 설정 파일의 인라인 자격 증명이 해제된 메모리에 남았습니다.
+    background:
+      en: >-
+        Zeroisation of critical security parameters (ISO/IEC 19790, FIPS 140-3, KCMVP), applied to user credentials as well as keys, and matched to the project's own precedents.
+      ko: >-
+        핵심 보안 매개변수 제로화 요건(ISO/IEC 19790, FIPS 140-3·KCMVP)을 키뿐 아니라 사용자 자격 증명에도 적용하고, 프로젝트 안의 선례에 맞췄습니다.
+    found_by:
+      en: >-
+        A freed-block scan (LD_PRELOAD free() hook) over real client/server runs with marked passwords, a key passphrase and tls-crypt-v2 keys, in five scenarios: credential file, management interface, --askpass, key files and an inline config.
+      ko: >-
+        표시를 넣은 비밀번호·키 암호·tls-crypt-v2 키로 실제 클라이언트·서버를 돌리며 해제 블록을 검사했습니다(LD_PRELOAD free() 후킹). 시나리오는 자격 증명 파일·관리 인터페이스·--askpass·키 파일·인라인 설정 다섯 가지입니다.
+    fix:
+      en: >-
+        `setvbuf(fp, NULL, _IONBF, 0)` for the three readers and clearing the stack password buffer: the client's four stdio buffers and the server's one go to zero.
+      ko: >-
+        세 읽기 함수에 `setvbuf(fp, NULL, _IONBF, 0)`을 넣고 스택 비밀번호 버퍼를 지웠습니다. 클라이언트의 stdio 버퍼 4개와 서버의 1개가 0개가 됩니다.
+  - project: OpenVPN
+    repo: OpenVPN/openvpn
+    pr: 2449
+    gerrit: https://gerrit.openvpn.net/c/openvpn/+/2449
+    title:
+      en: "env_set: Clear the temporary copies of an env value"
+      ko: "env_set: 환경 변수 값의 임시 사본 지우기"
+    type: hardening
+    cve: null
+    cvss: null
+    status: open
+    submitted: 2026-12-19
+    decided: null
+    defect:
+      en: >-
+        `setenv_str_ex()` freed two temporary copies of each value uncleared; for --auth-user-pass-verify scripts and plugins that is the client's password, once per authentication.
+      ko: >-
+        `setenv_str_ex()`가 값의 임시 사본 두 개를 지우지 않고 해제했습니다. --auth-user-pass-verify 스크립트·플러그인에서는 인증마다 클라이언트 비밀번호입니다.
+    background:
+      en: >-
+        Zeroisation of critical security parameters (ISO/IEC 19790, FIPS 140-3, KCMVP), applied to user credentials as well as keys, and matched to the project's own precedents.
+      ko: >-
+        핵심 보안 매개변수 제로화 요건(ISO/IEC 19790, FIPS 140-3·KCMVP)을 키뿐 아니라 사용자 자격 증명에도 적용하고, 프로젝트 안의 선례에 맞췄습니다.
+    found_by:
+      en: >-
+        A freed-block scan (LD_PRELOAD free() hook) over real client/server runs with marked passwords, a key passphrase and tls-crypt-v2 keys, in five scenarios: credential file, management interface, --askpass, key files and an inline config.
+      ko: >-
+        표시를 넣은 비밀번호·키 암호·tls-crypt-v2 키로 실제 클라이언트·서버를 돌리며 해제 블록을 검사했습니다(LD_PRELOAD free() 후킹). 시나리오는 자격 증명 파일·관리 인터페이스·--askpass·키 파일·인라인 설정 다섯 가지입니다.
+    fix:
+      en: >-
+        Clear both temporaries before `gc_free()`, as `remove_env_item()` already does for the stored copy: two blocks per authentication go to zero.
+      ko: >-
+        `remove_env_item()`이 저장된 사본을 이미 지우듯, `gc_free()` 앞에서 두 임시 사본을 지웠습니다. 인증마다 나오던 블록 2개가 0개가 됩니다.
+  - project: OpenVPN
+    repo: OpenVPN/openvpn
+    pr: 2450
+    gerrit: https://gerrit.openvpn.net/c/openvpn/+/2450
+    title:
+      en: "manage: Clear management command arguments after use"
+      ko: "manage: 관리 명령 인자를 쓰고 나서 지우기"
+    type: hardening
+    cve: null
+    cvss: null
+    status: open
+    submitted: 2026-12-19
+    decided: null
+    defect:
+      en: >-
+        The parsed arguments of the `password` management command (how GUIs pass the user's password) were freed uncleared, and `man_read()` left the received bytes on the stack.
+      ko: >-
+        GUI가 사용자 비밀번호를 넘기는 `password` 관리 명령의 쪼갠 인자가 지워지지 않고 해제됐고, `man_read()`는 받은 바이트를 스택에 남겼습니다.
+    background:
+      en: >-
+        Zeroisation of critical security parameters (ISO/IEC 19790, FIPS 140-3, KCMVP), applied to user credentials as well as keys, and matched to the project's own precedents.
+      ko: >-
+        핵심 보안 매개변수 제로화 요건(ISO/IEC 19790, FIPS 140-3·KCMVP)을 키뿐 아니라 사용자 자격 증명에도 적용하고, 프로젝트 안의 선례에 맞췄습니다.
+    found_by:
+      en: >-
+        A freed-block scan (LD_PRELOAD free() hook) over real client/server runs with marked passwords, a key passphrase and tls-crypt-v2 keys, in five scenarios: credential file, management interface, --askpass, key files and an inline config.
+      ko: >-
+        표시를 넣은 비밀번호·키 암호·tls-crypt-v2 키로 실제 클라이언트·서버를 돌리며 해제 블록을 검사했습니다(LD_PRELOAD free() 후킹). 시나리오는 자격 증명 파일·관리 인터페이스·--askpass·키 파일·인라인 설정 다섯 가지입니다.
+    fix:
+      en: >-
+        Clear the parsed arguments before `gc_free()` and the receive buffer before returning: the freed block with the password goes to zero.
+      ko: >-
+        `gc_free()` 앞에서 쪼갠 인자를, 돌아가기 전에 수신 버퍼를 지웠습니다. 비밀번호가 담긴 해제 블록이 0개가 됩니다.
 repos:
   - project: OpenSSL
     repo: openssl/openssl
