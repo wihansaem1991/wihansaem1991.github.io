@@ -312,13 +312,7 @@
   "url": "https://gerrit.openvpn.net/c/openvpn/+/2079"
  },
  "OpenVPN/openvpn#2441": {
-  "approvals": [
-   {
-    "by": "Max Fillinger",
-    "date": "2026-12-16",
-    "url": "https://gerrit.openvpn.net/c/openvpn/+/2441"
-   }
-  ],
+  "approvals": [],
   "live": {
    "checks": {
     "fail": 0,
@@ -327,11 +321,11 @@
    },
    "ci_waiting": 0,
    "draft": false,
-   "ended": null,
+   "ended": "2026-12-20",
    "first_response": "2026-12-16",
    "last_response": "2026-12-20",
    "opened": "2026-12-16",
-   "stage": "approved"
+   "stage": "merged"
   },
   "merge": null,
   "url": "https://gerrit.openvpn.net/c/openvpn/+/2441"
