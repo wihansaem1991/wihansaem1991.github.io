@@ -2758,9 +2758,11 @@ entries:
     type: bugfix
     cve: null
     cvss: null
-    status: approved
+    status: merged
     submitted: 2026-12-16
-    decided: 2026-12-16
+    decided: 2026-12-20
+    commits:
+      - {branch: master, sha: 81900f5cbe11752fcf949583ad97e40c177f3804}
     defect:
       en: >-
         On master, the fix for CVE-2026-84790 dropped `ASN1_STRFLGS_ESC_CTRL` from `x509_get_subject()` so
@@ -2813,9 +2815,11 @@ entries:
     type: hardening
     cve: null
     cvss: null
-    status: approved
+    status: merged
     submitted: 2026-12-19
-    decided: 2026-12-19
+    decided: 2026-12-20
+    commits:
+      - {branch: master, sha: 43ed807da09f2492157a932693620f6bf3bd9677}
     defect:
       en: >-
         OpenSSL kept the received control channel plaintext (passwords, auth tokens, key method 2 material) in its record buffers and freed them uncleared; on a server every authenticating client's password was left in freed memory.
@@ -2837,8 +2841,8 @@ entries:
       ko: >-
         `SSL_OP_CLEANSE_PLAINTEXT`(OpenSSL 3.0 이상)를 켰습니다. 회차마다 서버에서 비밀번호를 담은 레코드 버퍼 3개와 그 자리를 다시 쓴 블록 10~12개가 0개가 됩니다.
     review:
-      en: Approved (Code-Review +2) by Răzvan Cojocaru; Gert Doering requested a test build.
-      ko: Răzvan Cojocaru가 승인했고(Code-Review +2), Gert Doering이 시험 빌드를 요청했습니다.
+      en: Approved (Code-Review +2) by Răzvan Cojocaru; merged by Gert Doering after a test build.
+      ko: Răzvan Cojocaru가 승인했고(Code-Review +2), Gert Doering이 시험 빌드 뒤 머지했습니다.
   - project: OpenVPN
     repo: OpenVPN/openvpn
     pr: 2448
@@ -2882,9 +2886,9 @@ entries:
     type: hardening
     cve: null
     cvss: null
-    status: approved
+    status: open
     submitted: 2026-12-19
-    decided: 2026-12-19
+    decided: null
     defect:
       en: >-
         `setenv_str_ex()` freed two temporary copies of each value uncleared; for --auth-user-pass-verify scripts and plugins that is the client's password, once per authentication.
@@ -2906,8 +2910,8 @@ entries:
       ko: >-
         `remove_env_item()`이 저장된 사본을 이미 지우듯, `gc_free()` 앞에서 두 임시 사본을 지웠습니다. 인증마다 나오던 블록 2개가 0개가 됩니다.
     review:
-      en: Approved (Code-Review +2) by Răzvan Cojocaru; Gert Doering requested a test build.
-      ko: Răzvan Cojocaru가 승인했고(Code-Review +2), Gert Doering이 시험 빌드를 요청했습니다.
+      en: Approved by Răzvan Cojocaru; Gert Doering asked to drop the const declarations instead of casting them away when clearing (patch set 2).
+      ko: Răzvan Cojocaru가 승인했고, Gert Doering이 지울 때 const를 캐스트로 벗기지 말고 선언에서 빼라고 해 패치 세트 2로 고쳤습니다.
   - project: OpenVPN
     repo: OpenVPN/openvpn
     pr: 2450
@@ -2918,9 +2922,11 @@ entries:
     type: hardening
     cve: null
     cvss: null
-    status: approved
+    status: merged
     submitted: 2026-12-19
-    decided: 2026-12-19
+    decided: 2026-12-20
+    commits:
+      - {branch: master, sha: be3a32666f413e708152c42601184d3c418f6f35}
     defect:
       en: >-
         The parsed arguments of the `password` management command (how GUIs pass the user's password) were freed uncleared, and `man_read()` left the received bytes on the stack.
@@ -2942,8 +2948,8 @@ entries:
       ko: >-
         `gc_free()` 앞에서 쪼갠 인자를, 돌아가기 전에 수신 버퍼를 지웠습니다. 비밀번호가 담긴 해제 블록이 0개가 됩니다.
     review:
-      en: Approved (Code-Review +2) by Răzvan Cojocaru; Gert Doering requested a test build.
-      ko: Răzvan Cojocaru가 승인했고(Code-Review +2), Gert Doering이 시험 빌드를 요청했습니다.
+      en: Approved (Code-Review +2) by Răzvan Cojocaru; merged by Gert Doering after a test build.
+      ko: Răzvan Cojocaru가 승인했고(Code-Review +2), Gert Doering이 시험 빌드 뒤 머지했습니다.
   - project: liboqs
     repo: open-quantum-safe/liboqs
     pr: 2794
