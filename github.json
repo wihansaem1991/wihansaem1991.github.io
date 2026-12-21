@@ -369,19 +369,13 @@
    "first_response": "2026-12-19",
    "last_response": "2026-12-20",
    "opened": "2026-12-19",
-   "stage": "changes"
+   "stage": "rereview"
   },
   "merge": null,
   "url": "https://gerrit.openvpn.net/c/openvpn/+/2448"
  },
  "OpenVPN/openvpn#2449": {
-  "approvals": [
-   {
-    "by": "Răzvan Cojocaru",
-    "date": "2026-12-19",
-    "url": "https://gerrit.openvpn.net/c/openvpn/+/2449"
-   }
-  ],
+  "approvals": [],
   "live": {
    "checks": {
     "fail": 0,
@@ -394,7 +388,7 @@
    "first_response": "2026-12-19",
    "last_response": "2026-12-20",
    "opened": "2026-12-19",
-   "stage": "changes"
+   "stage": "review"
   },
   "merge": null,
   "url": "https://gerrit.openvpn.net/c/openvpn/+/2449"
