@@ -3366,14 +3366,61 @@ vulnerabilities:
     cvss: null
 
   - label: VR-13
-    public: false
+    public: true
+    project: phpseclib
     submitted: 2026-12-11
     channel:
       en: GitHub private vulnerability report
       ko: GitHub 비공개 취약점 보고
-    status: closed
+    status: published
     cve: null
     cvss: null
+    repo: phpseclib/phpseclib
+    advisory: https://github.com/phpseclib/phpseclib/security/advisories/GHSA-xhwq-rw23-wrqv
+    commits:
+      - {branch: master, sha: 96d3c2e87c6c96df6965f2e394c7c78c39374850, credit: "Advisory credit (GHSA-xhwq-rw23-wrqv, high): Hansaem Wi, reporter"}
+      - {branch: master, sha: 46f439a0421892aabab01666026f0cdb206b8237, credit: "Same fix: DSA and Diffie-Hellman parameter limits"}
+    title:
+      en: Denial of service from RSA and DSA public keys of any size (CSR, certificate, SSH host key)
+      ko: 크기 제한 없는 RSA·DSA 공개키로 인한 서비스 거부 (CSR·인증서·SSH 호스트 키)
+    defect:
+      en: >-
+        phpseclib ran `modPow()` with the modulus and public exponent of whatever RSA key it was given,
+        with no size limit, so one signature check with an attacker's key took seconds to minutes. The key
+        comes from untrusted input in a CSR's self-signature, a self-signed certificate, a CMS signature or
+        a malicious SSH server's host key; a 24.6 KB CSR already cost 10.6 seconds to validate.
+      ko: >-
+        phpseclib가 받은 RSA 키의 모듈러스와 공개 지수로 크기 제한 없이 `modPow()`를 돌려, 공격자 키로 서명을
+        한 번 검사하는 데 수 초에서 수 분이 걸렸습니다. 키는 CSR 자체 서명, 자체 서명 인증서, CMS 서명, 악성
+        SSH 서버의 호스트 키처럼 신뢰할 수 없는 입력에서 옵니다. 24.6KB CSR 하나의 검증이 10.6초 걸렸습니다.
+    background:
+      en: >-
+        OpenSSL rejects such keys before the exponentiation (16384-bit modulus limit, 64-bit exponent above
+        3072 bits), and phpseclib does not call OpenSSL for these checks; the report proposed the same limits.
+        This is the same class as strongSwan CVE-2026-132818, carried over from RSA and X.509 work.
+      ko: >-
+        OpenSSL은 거듭제곱 전에 이런 키를 거부하지만(모듈러스 16384비트, 3072비트 초과 시 지수 64비트)
+        phpseclib는 이 검사에 OpenSSL을 쓰지 않습니다. 보고서도 같은 한도를 제안했습니다. strongSwan
+        CVE-2026-132818과 같은 부류로, RSA·X.509 경험을 옮겨 왔습니다.
+    found_by:
+      en: >-
+        Reported privately through GitHub private vulnerability reporting on 2026-12-11 with an end-to-end
+        malicious SSH server proof of concept and measured timings for CSRs and certificates. The maintainer
+        had an earlier report of the same issue, closed this one as a duplicate, noted that it also covered
+        the CMS signature path, and credited Hansaem Wi as a reporter on the published advisory.
+      ko: >-
+        2026-12-11 GitHub 비공개 취약점 보고로 악성 SSH 서버 재현과 CSR·인증서 측정 시간을 함께 냈습니다.
+        메인테이너가 먼저 받은 같은 보고가 있어 이 건은 중복으로 닫았고, CMS 서명 경로도 짚었다고 인정한 뒤
+        공개된 권고에 Hansaem Wi를 reporter로 올렸습니다.
+    fix:
+      en: >-
+        Fixed in 1.0.33, 2.0.58, 3.0.60 and 4.0.5 (commits `96d3c2e` and `46f439a`): keys are checked when
+        loaded against OpenSSL's limits, and the same change bounds DSA, SSH Diffie-Hellman group exchange
+        and explicit EC curve parameters. Published as GHSA-xhwq-rw23-wrqv (high) on 2026-12-21.
+      ko: >-
+        1.0.33·2.0.58·3.0.60·4.0.5(커밋 `96d3c2e`·`46f439a`)에서 키를 불러올 때 OpenSSL과 같은 한도로 검사하게
+        고쳤고, 같은 수정이 DSA, SSH Diffie-Hellman 그룹 교환, 명시적 EC 곡선 매개변수도 제한합니다.
+        2026-12-21 GHSA-xhwq-rw23-wrqv(high)로 공개되었습니다.
 
   - label: VR-14
     public: false
