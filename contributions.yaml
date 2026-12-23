@@ -3014,6 +3014,52 @@ entries:
         Declassify PK.seed right after it is drawn, next to the existing declassification points; the project's own CT test still passes 48/48.
       ko: >-
         PK.seed를 받은 직후 기존 표시 해제 지점들과 같은 방식으로 표시를 풀었습니다. 이 저장소 자체 상수 시간 시험은 그대로 48/48 통과합니다.
+
+  - project: quiche
+    repo: cloudflare/quiche
+    pr: 3024
+    title:
+      en: Cap Retire Prior To in resent NEW_CONNECTION_ID frames
+      ko: 다시 보내는 NEW_CONNECTION_ID의 Retire Prior To를 일련번호 이하로 제한
+    type: bugfix
+    cve: null
+    cvss: null
+    status: open
+    submitted: 2026-12-23
+    defect:
+      en: >-
+        When a NEW_CONNECTION_ID frame was lost and connection IDs were rotated twice before it was resent,
+        quiche resent it with a Retire Prior To value larger than its own sequence number. RFC 9000 makes the
+        peer close the connection with FRAME_ENCODING_ERROR, and quiche's own receiver does exactly that.
+      ko: >-
+        NEW_CONNECTION_ID 프레임을 잃은 뒤 다시 보내기 전에 연결 ID를 두 번 바꾸면, quiche는 그 프레임을 자기
+        일련번호보다 큰 Retire Prior To 값으로 다시 보냈습니다. RFC 9000은 이때 상대가 FRAME_ENCODING_ERROR로
+        연결을 끊게 하고, quiche의 받는 쪽도 그대로 끊습니다.
+    background:
+      en: >-
+        RFC 9000 Sections 5.1.2 and 19.15: Retire Prior To must not exceed the sequence number, and a peer that
+        learns of a connection ID below a Retire Prior To value it already received retires it at once.
+      ko: >-
+        RFC 9000 5.1.2절·19.15절: Retire Prior To는 일련번호를 넘을 수 없고, 이미 받은 Retire Prior To보다 낮은
+        연결 ID를 새로 알게 된 상대는 그 자리에서 폐기합니다.
+    found_by:
+      en: >-
+        A randomized in-memory test that drives a quiche client against a quiche server while rotating
+        connection IDs, migrating between addresses and dropping or reordering packets, written to look for
+        regressions after the 0.30.2 change to connection ID release. 460 of 1800 runs ended with
+        FRAME_ENCODING_ERROR; recording where each error was raised led to the frame builder.
+      ko: >-
+        0.30.2의 연결 ID 해제 변경 뒤 회귀를 찾으려고, quiche 클라이언트가 연결 ID 바꾸기·주소 이동·패킷 버림과
+        순서 바꿈을 섞어 quiche 서버를 몰아붙이는 무작위 측정기를 짰습니다. 1,800번 중 460번이
+        FRAME_ENCODING_ERROR로 끝났고, 오류가 난 자리를 기록해 프레임을 만드는 함수까지 따라갔습니다.
+    fix:
+      en: >-
+        Cap the value at the sequence number when building the frame, with a unit test and an end-to-end test
+        (CUBIC and BBR2) that fail when the change is reverted.
+      ko: >-
+        프레임을 만들 때 값을 일련번호로 제한했습니다. 수정을 되돌리면 실패하는 단위 시험과 연결 단위 시험(CUBIC·BBR2)을
+        붙였습니다.
+
 repos:
   - project: OpenSSL
     repo: openssl/openssl
@@ -3193,6 +3239,14 @@ repos:
     focus:
       en: Handling of a malicious server's packets and key exchange, including the post-quantum hybrids
       ko: 악성 서버의 패킷·키 교환 처리(양자내성 하이브리드 포함)
+  - project: quiche
+    repo: cloudflare/quiche
+    about:
+      en: Cloudflare's QUIC and HTTP/3 implementation in Rust, used at its edge
+      ko: Cloudflare가 자기 망에서 쓰는 Rust QUIC·HTTP/3 구현
+    focus:
+      en: Connection migration and connection ID rotation driven by a hostile peer
+      ko: 상대가 몰아붙이는 연결 이동·연결 ID 교체 처리
 
 vulnerabilities:
   - label: VR-2
