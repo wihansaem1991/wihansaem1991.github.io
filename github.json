@@ -355,6 +355,11 @@
     "by": "Răzvan Cojocaru",
     "date": "2026-12-19",
     "url": "https://gerrit.openvpn.net/c/openvpn/+/2448"
+   },
+   {
+    "by": "Gert Doering",
+    "date": "2026-12-23",
+    "url": "https://gerrit.openvpn.net/c/openvpn/+/2448"
    }
   ],
   "live": {
@@ -369,7 +374,7 @@
    "first_response": "2026-12-19",
    "last_response": "2026-12-23",
    "opened": "2026-12-19",
-   "stage": "changes"
+   "stage": "approved"
   },
   "merge": null,
   "url": "https://gerrit.openvpn.net/c/openvpn/+/2448"
