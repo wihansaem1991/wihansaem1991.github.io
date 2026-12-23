@@ -367,9 +367,9 @@
    "draft": false,
    "ended": null,
    "first_response": "2026-12-19",
-   "last_response": "2026-12-20",
+   "last_response": "2026-12-23",
    "opened": "2026-12-19",
-   "stage": "rereview"
+   "stage": "changes"
   },
   "merge": null,
   "url": "https://gerrit.openvpn.net/c/openvpn/+/2448"
