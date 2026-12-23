@@ -375,13 +375,7 @@
   "url": "https://gerrit.openvpn.net/c/openvpn/+/2448"
  },
  "OpenVPN/openvpn#2449": {
-  "approvals": [
-   {
-    "by": "Gert Doering",
-    "date": "2026-12-23",
-    "url": "https://gerrit.openvpn.net/c/openvpn/+/2449"
-   }
-  ],
+  "approvals": [],
   "live": {
    "checks": {
     "fail": 0,
@@ -390,11 +384,11 @@
    },
    "ci_waiting": 0,
    "draft": false,
-   "ended": null,
+   "ended": "2026-12-23",
    "first_response": "2026-12-19",
    "last_response": "2026-12-23",
    "opened": "2026-12-19",
-   "stage": "approved"
+   "stage": "merged"
   },
   "merge": null,
   "url": "https://gerrit.openvpn.net/c/openvpn/+/2449"

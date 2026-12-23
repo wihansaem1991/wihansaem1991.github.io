@@ -2886,9 +2886,11 @@ entries:
     type: hardening
     cve: null
     cvss: null
-    status: open
+    status: merged
     submitted: 2026-12-19
-    decided: null
+    decided: 2026-12-23
+    commits:
+      - {branch: master, sha: 68a0fbae48a64a2efed6f555162e7f8fcc3ec879}
     defect:
       en: >-
         `setenv_str_ex()` freed two temporary copies of each value uncleared; for --auth-user-pass-verify scripts and plugins that is the client's password, once per authentication.
