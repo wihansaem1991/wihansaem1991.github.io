@@ -621,6 +621,25 @@
   },
   "url": "https://github.com/RustCrypto/signatures/pull/1493"
  },
+ "cloudflare/quiche#3024": {
+  "approvals": [],
+  "live": {
+   "checks": {
+    "fail": 0,
+    "pass": 0,
+    "pending": 0
+   },
+   "ci_waiting": 4,
+   "draft": false,
+   "ended": null,
+   "first_response": "2026-12-23",
+   "last_response": "2026-12-23",
+   "opened": "2026-12-23",
+   "stage": "ci_approval"
+  },
+  "merge": null,
+  "url": "https://github.com/cloudflare/quiche/pull/3024"
+ },
  "latchset/kryoptic#566": {
   "approvals": [],
   "live": {
