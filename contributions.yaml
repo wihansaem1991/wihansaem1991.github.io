@@ -3654,3 +3654,12 @@ vulnerabilities:
     status: closed
     cve: null
     cvss: null
+  - label: VR-30
+    public: false
+    submitted: 2026-12-24
+    channel:
+      en: Bug bounty platform (HackerOne)
+      ko: 버그 바운티 플랫폼(HackerOne)
+    status: triage
+    cve: null
+    cvss: null
