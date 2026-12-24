@@ -2952,6 +2952,38 @@ entries:
     review:
       en: Approved (Code-Review +2) by Răzvan Cojocaru; merged by Gert Doering after a test build.
       ko: Răzvan Cojocaru가 승인했고(Code-Review +2), Gert Doering이 시험 빌드 뒤 머지했습니다.
+  - project: OpenVPN
+    repo: OpenVPN/openvpn
+    pr: 2473
+    gerrit: https://gerrit.openvpn.net/c/openvpn/+/2473
+    title:
+      en: "Wipe stack copies of derived keys and auth-token HMACs"
+      ko: "파생 키와 auth-token HMAC의 스택 사본 지우기"
+    type: hardening
+    cve: null
+    cvss: null
+    status: open
+    submitted: 2026-12-24
+    defect:
+      en: >-
+        Six functions left secrets in their own stack frames after returning: the last HKDF output block and the next epoch key in the epoch data-key code (32 bytes each), the random --test-crypto keys (256 bytes), and the session id and HMACs of --auth-gen-token tokens (44 and 32 bytes), including the valid HMAC for a forged token.
+      ko: >-
+        함수 여섯 개가 돌아온 뒤에도 자기 스택 프레임에 비밀을 남겼습니다. epoch 데이터 키 코드의 HKDF 마지막 출력 블록과 다음 epoch 키(각 32바이트), --test-crypto 임의 키(256바이트), --auth-gen-token 토큰의 세션 ID와 HMAC(44·32바이트)이고, 위조 토큰에 대한 올바른 HMAC도 포함됩니다.
+    background:
+      en: >-
+        Zeroisation of critical security parameters (ISO/IEC 19790, FIPS 140-3, KCMVP) applied to key-derivation intermediates, using the project's secure_memzero() conventions from earlier reviews.
+      ko: >-
+        핵심 보안 매개변수 제로화 요건(ISO/IEC 19790, FIPS 140-3·KCMVP)을 키 유도 중간값에 적용하고, 앞선 리뷰에서 정해진 secure_memzero() 관례를 따랐습니다.
+    found_by:
+      en: >-
+        A stack-residue probe: it clears the stack, calls the target function from a known depth, then scans the area below for the function's secret bytes; a self-test checks it on planted leaks. 25 functions in 29 cases at -O2 and -O0.
+      ko: >-
+        스택 잔여 측정기로 찾았습니다. 스택을 비우고 정해진 깊이에서 대상 함수를 부른 뒤, 그 아래 영역에서 함수의 비밀 바이트를 찾습니다. 일부러 남긴 가짜 비밀로 측정기 자체를 먼저 확인했습니다. 함수 25개, 29가지 경우를 -O2·-O0에서 쟀습니다.
+    fix:
+      en: >-
+        One secure_memzero() per copy at the end of each function; verify_auth_token() now leaves through a single cleanup label. The same scan then finds 0 bytes, and the crypto, auth_token, tls_crypt and ssl unit tests pass.
+      ko: >-
+        함수 끝에서 사본마다 secure_memzero()를 한 번씩 불렀고, verify_auth_token()은 정리 지점 하나로 빠져나가게 했습니다. 같은 측정이 0바이트가 되고 crypto·auth_token·tls_crypt·ssl 단위 시험이 통과합니다.
   - project: liboqs
     repo: open-quantum-safe/liboqs
     pr: 2794

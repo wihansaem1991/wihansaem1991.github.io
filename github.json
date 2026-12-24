@@ -417,6 +417,25 @@
   "merge": null,
   "url": "https://gerrit.openvpn.net/c/openvpn/+/2450"
  },
+ "OpenVPN/openvpn#2473": {
+  "approvals": [],
+  "live": {
+   "checks": {
+    "fail": 0,
+    "pass": 0,
+    "pending": 0
+   },
+   "ci_waiting": 0,
+   "draft": false,
+   "ended": null,
+   "first_response": null,
+   "last_response": null,
+   "opened": "2026-12-24",
+   "stage": "review"
+  },
+  "merge": null,
+  "url": "https://gerrit.openvpn.net/c/openvpn/+/2473"
+ },
  "RustCrypto/AEADs#894": {
   "approvals": [],
   "live": {
