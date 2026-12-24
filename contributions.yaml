@@ -3619,6 +3619,6 @@ vulnerabilities:
     channel:
       en: Bug bounty platform (HackerOne)
       ko: 버그 바운티 플랫폼(HackerOne)
-    status: triage
+    status: closed
     cve: null
     cvss: null
