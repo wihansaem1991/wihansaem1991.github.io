@@ -1584,11 +1584,11 @@
    },
    "ci_waiting": 0,
    "draft": false,
-   "ended": null,
+   "ended": "2026-12-25",
    "first_response": "2026-11-03",
-   "last_response": "2026-11-03",
+   "last_response": "2026-12-25",
    "opened": "2026-11-03",
-   "stage": "review"
+   "stage": "closed"
   },
   "merge": null,
   "url": "https://github.com/schwabe/ics-openvpn/pull/1941"
