@@ -3681,3 +3681,12 @@ vulnerabilities:
     status: triage
     cve: null
     cvss: null
+  - label: VR-33
+    public: false
+    submitted: 2026-12-26
+    channel:
+      en: Vendor security response (MSRC)
+      ko: 제조사 보안 대응팀(MSRC)
+    status: triage
+    cve: null
+    cvss: null
