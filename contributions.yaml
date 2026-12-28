@@ -3285,6 +3285,367 @@ entries:
       ko: 검사 22곳 가운데 21곳을 덮는 시험 30개입니다(셀·색인 검증, FFT 길이, 복구 보조, 신뢰 설정 적재). 라이브러리 코드는
         한 줄도 바꾸지 않았습니다. 남은 한 곳은 현재 상수에서 항상 거짓이라 억지로 시험을 만들지 않았습니다. 커버리지는 91.34%에서
         94.46%로, fft.c와 recovery.c는 100%가 됐습니다.
+  - project: libssh2
+    repo: libssh2/libssh2
+    pr: 2810
+    title:
+      en: 'tests: cover the rejections of the known-host API'
+      ko: 'tests: known-host API의 거부 경로 덮기'
+    type: test
+    cve: null
+    cvss: null
+    status: open
+    submitted: 2026-12-28
+    decided: null
+    defect:
+      en: >-
+        `src/knownhost.c` has 18 argument checks whose rejecting side the test suite never took. The
+        conditions run, but every call the suite makes is well-formed, so none of them comes out true:
+        the length check at line 150, for example, ran 18 times and rejected 0 times. This is measured
+        over the 54 of 61 tests that could run without a container.
+      ko: >-
+        `src/knownhost.c`에는 시험이 한 번도 거절 쪽으로 가 보지 않은 인자 검사가 18곳 있었습니다. 조건은
+        실행되지만 시험이 거는 호출이 모두 올바른 형태라 참이 되는 일이 없습니다. 예를 들어 150행의 길이
+        검사는 18번 실행되고 0번 거절했습니다. 이 측정은 컨테이너 없이 돌릴 수 있었던 시험 61개 중 54개를
+        기준으로 합니다.
+    background:
+      en: >-
+        The measurement uses llvm-cov branch regions, which separate "the condition was evaluated" from
+        "the condition rejected something"; a line count cannot, because a one-line rejection looks covered
+        as soon as its condition runs. The suite was built with clang source-based coverage
+        (-fprofile-instr-generate -fcoverage-mapping, OpenSSL 3.5 backend) and run on Linux aarch64 against
+        a locally started sshd instead of the container fixture.
+      ko: >-
+        측정에는 llvm-cov의 분기 구역을 썼습니다. 한 줄짜리 거절은 조건이 실행되기만 해도 줄 수로는 덮인
+        것처럼 보이지만, 분기 구역은 '조건이 평가됨'과 '조건이 무언가를 거절함'을 갈라 줍니다. clang 소스
+        기반 커버리지(-fprofile-instr-generate -fcoverage-mapping, OpenSSL 3.5 백엔드)로 빌드하고, 컨테이너
+        대신 로컬에서 띄운 sshd를 상대로 Linux aarch64에서 돌렸습니다.
+    found_by:
+      en: >-
+        Measured the branch outcomes in `src/knownhost.c` with the suite's own tests, then read each of the
+        18 checks with a zero rejecting count against its callers. Reading found no wrong comparison, no
+        off-by-one and no public-API path around them, so the checks were all correct and only the tests
+        were missing. One condition, `hostlen < 1` in `knownhost_line_legacy()` (line 858), is unreachable
+        today because its only caller has already refused the empty case, and no test was written for it.
+      ko: >-
+        시험 묶음이 이미 돌리는 시험으로 `src/knownhost.c`의 분기 결과를 재고, 거절 쪽이 0인 검사 18곳을
+        호출자까지 따라 읽었습니다. 틀린 비교, 하나 차이 오류, 검사를 비켜 가는 공개 API 경로는 읽어서는
+        찾지 못했습니다. 검사는 모두 옳았고 시험만 없었습니다. `knownhost_line_legacy()`의 `hostlen < 1`
+        (858행)은 유일한 호출자가 빈 경우를 이미 거절해 지금은 닿지 않는 조건이라 시험을 만들지 않았습니다.
+    fix:
+      en: >-
+        Three test functions in `tests/test_simple.c` call the public known-host API with the inputs that
+        make those checks reject, and compare the exact error code rather than a non-zero return. No library
+        code was changed. Branch coverage of `src/knownhost.c` went from 43.68% to 53.83% and line coverage
+        from 45.18% to 54.94%, and no previously covered branch lost coverage. With the
+        `namelen >= sizeof(hostbuf) - 1` guard deleted (lines 872-877) in an AddressSanitizer build, the new
+        test fails with a 260-byte stack-buffer-overflow write into `char hostbuf[256]`.
+      ko: >-
+        `tests/test_simple.c`에 시험 함수 세 개를 더해, 그 검사들이 거절하게 되는 입력으로 공개 known-host
+        API를 부르고 0이 아닌 값이 아니라 정확한 오류 코드를 비교합니다. 라이브러리 코드는 바꾸지 않았습니다.
+        `src/knownhost.c`의 분기 커버리지는 43.68%에서 53.83%로, 줄 커버리지는 45.18%에서 54.94%로 올랐고
+        전에 덮이던 분기가 빠진 곳은 없습니다. AddressSanitizer 빌드에서 `namelen >= sizeof(hostbuf) - 1`
+        검사(872-877행)를 지우면 새 시험이 `char hostbuf[256]`에 260바이트를 쓰는 스택 버퍼 넘침으로
+        실패합니다.
+
+  - project: libssh2
+    repo: libssh2/libssh2
+    pr: 2814
+    title:
+      en: 'tests: cover the rejections of the misc.c parsers'
+      ko: 'tests: misc.c 해석 함수의 거부 경로 덮기'
+    type: test
+    cve: null
+    cvss: null
+    status: open
+    submitted: 2026-12-28
+    decided: null
+    defect:
+      en: >-
+        `src/misc.c` refuses malformed input in twelve places that the test suite reaches but never takes:
+        the length checks in `ssh2_get_byte()`, `ssh2_match_string()`, `ssh2_get_chars()` and
+        `ssh2_get_bignum_bytes()`, the digit and range checks in `ssh2_str_number()`, and the guards in the
+        base64 decoder and encoder. The check at line 915 of `ssh2_get_chars()` ran 777 times with 0
+        refusals, and the one at line 1308 of `ssh2_str_number()` ran 73 times with 0 refusals. The
+        key-exchange, host-key, OpenSSH private-key and SCP/SFTP field parsers call these functions.
+      ko: >-
+        `src/misc.c`에는 시험이 거기까지 가면서도 한 번도 거절 쪽을 타지 않은 입력 검사가 12곳 있었습니다.
+        `ssh2_get_byte()`·`ssh2_match_string()`·`ssh2_get_chars()`·`ssh2_get_bignum_bytes()`의 길이 검사,
+        `ssh2_str_number()`의 숫자·상한 검사, base64 복호화·부호화의 방어 검사입니다. 예를 들어
+        `ssh2_get_chars()`의 915행 검사는 777번 실행되어 0번 거절했고, `ssh2_str_number()`의 1308행 검사는
+        73번 실행되어 0번 거절했습니다. 키 교환, 호스트 키, OpenSSH 개인키, SCP·SFTP 필드를 읽는 해석
+        함수들이 이 함수들을 부릅니다.
+    background:
+      en: >-
+        Branch coverage was measured with clang source-based coverage (OpenSSL backend) over all 37 test
+        binaries plus the `test_read` algorithm variants, in a run where 54 of 61 tests pass because the
+        other seven need a container or a privileged sshd. llvm-cov branch regions separate evaluating a
+        condition from taking its refusal side. The new cases also pin down a detail that was not
+        documented: a rejected `ssh2_get_chars()` leaves the cursor at `data + 4`, because `ssh2_get_u32()`
+        consumes the four length octets before the declared length is checked.
+      ko: >-
+        분기 커버리지는 clang 소스 기반 커버리지(OpenSSL 백엔드)로 시험 바이너리 37개와 `test_read` 알고리즘
+        변형 전체에 대해 쟀습니다. 나머지 일곱 개는 컨테이너나 권한 있는 sshd가 필요해, 시험 61개 중 54개가
+        통과하는 환경입니다. llvm-cov의 분기 구역은 조건을 평가한 것과 그 거절 쪽을 탄 것을 갈라 줍니다.
+        새 시험은 문서에 없던 성질도 못 박습니다. `ssh2_get_u32()`가 선언된 길이를 검사하기 전에 길이
+        4바이트를 먼저 소비하므로, 거절된 `ssh2_get_chars()`는 커서를 `data + 4`에 남깁니다.
+    found_by:
+      en: >-
+        Listed the branch outcomes in `src/misc.c` that the suite evaluates but never takes, then read each
+        of the twelve checks against its callers; none was wrong, and the refusals simply had no test. The
+        branch of `ssh2_str_number()` for a `max` below `base` had never been evaluated at all, because every
+        caller in the tree passes a `max` of 99 or more. It is tested rather than reported as dead, since the
+        function is internal and a future caller may pass a small bound. Left out: the allocation failures at
+        lines 421 and 486, and the `str_len >= SIZE_MAX` guard in `ssh2_copy_string()` at line 936, which
+        ran 64 times without rejecting and cannot be reached on LP64 because the length comes from a
+        `uint32_t`.
+      ko: >-
+        시험 묶음이 평가하면서도 한 번도 타지 않은 `src/misc.c`의 분기 결과를 뽑고, 12곳을 호출자까지 따라
+        읽었습니다. 틀린 검사는 없었고 거절 쪽에 시험이 없었을 뿐입니다. `ssh2_str_number()`에서 `max`가
+        `base`보다 작은 갈래는 트리의 모든 호출자가 99 이상을 넘겨서 조건이 한 번도 평가되지 않았습니다.
+        내부 함수이고 앞으로 작은 상한을 넘기는 호출자가 생길 수 있어, 죽은 조건으로 보고하는 대신 시험을
+        붙였습니다. 뺀 것은 421행과 486행의 할당 실패, 그리고 936행 `ssh2_copy_string()`의
+        `str_len >= SIZE_MAX` 검사입니다. 이 검사는 64번 실행되어 거절한 적이 없고, 길이가 `uint32_t`에서
+        오므로 LP64에서는 닿을 수 없습니다.
+    fix:
+      en: >-
+        Three functions in `tests/test_simple.c` (27 cases, +241/-1 lines) drive all twelve refusals and
+        compare the exact return code, with no library code changed. Branch coverage of `src/misc.c` went
+        from 51.32% to 60.09% and line coverage from 69.59% to 73.49%; the `True: 0` branch outcomes in the
+        file fell from 58 to 44. Each check was removed or flipped one at a time in an AddressSanitizer
+        build and all fifteen mutants fail the new tests, three of them as memory errors: two
+        stack-buffer-overflow reads (at `misc.c:972` and in `strncmp()` called from `ssh2_match_string()`
+        at line 886) and a null dereference when the `!buf` guard at line 913 is dropped. Three of the
+        twelve checks overlap with the test in the open PR #2760.
+      ko: >-
+        `tests/test_simple.c`의 함수 세 개(사례 27건, +241/-1줄)가 12곳의 거절을 모두 일으키고 정확한 반환
+        코드를 비교합니다. 라이브러리 코드는 바꾸지 않았습니다. `src/misc.c`의 분기 커버리지는 51.32%에서
+        60.09%로, 줄 커버리지는 69.59%에서 73.49%로 올랐고, 파일 안의 `True: 0` 분기 결과는 58개에서
+        44개로 줄었습니다. 검사를 하나씩 없애거나 뒤집어 AddressSanitizer 빌드로 새 시험을 돌렸더니 변이
+        열다섯 개가 모두 실패했고, 그중 셋은 메모리 오류입니다. 스택 버퍼 넘침 읽기 둘(`misc.c:972`, 그리고
+        886행 `ssh2_match_string()`에서 부른 `strncmp()`)과, 913행의 `!buf` 검사를 뺐을 때의 널 역참조입니다.
+        12곳 가운데 셋은 열린 PR #2760의 시험과 겹칩니다.
+
+  - project: Mbed TLS
+    repo: Mbed-TLS/mbedtls
+    pr: 11165
+    title:
+      en: 'tests: Cover invalid X.509 CRT setter parameters'
+      ko: 'tests: X.509 CRT 설정 함수의 잘못된 인자 덮기'
+    type: test
+    cve: null
+    cvss: null
+    status: open
+    submitted: 2026-12-28
+    decided: null
+    defect:
+      en: >-
+        Four argument checks in `library/x509write_crt.c` were evaluated by the existing tests but never
+        rejected anything: a CA path length above 127 in `mbedtls_x509write_crt_set_basic_constraints()`,
+        key usage bits outside the allowed mask in `mbedtls_x509write_crt_set_key_usage()`, and a NULL
+        extended key usage list or an entry whose ASN.1 tag is not an OID in
+        `mbedtls_x509write_crt_set_ext_key_usage()`. Before the change each rejecting side counted 0,
+        against 3, 3, 2 and 3 passes through the accepting side.
+      ko: >-
+        `library/x509write_crt.c`의 인자 검사 네 곳은 기존 시험이 평가하기만 했을 뿐 한 번도 무언가를
+        거절한 적이 없었습니다. `mbedtls_x509write_crt_set_basic_constraints()`의 127을 넘는 CA 경로 길이,
+        `mbedtls_x509write_crt_set_key_usage()`의 허용 마스크 밖 키 사용 비트,
+        `mbedtls_x509write_crt_set_ext_key_usage()`의 NULL 확장 키 사용 목록과 ASN.1 태그가 OID가 아닌
+        항목입니다. 고치기 전에는 각 거절 쪽이 0번이고 허용 쪽은 3, 3, 2, 3번 지나갔습니다.
+    background:
+      en: >-
+        The gaps were found with LLVM branch coverage of the project's 151 CTest tests. The checks follow
+        RFC 5280: key usage has nine defined bits, `ExtKeyUsageSyntax` is a sequence of at least one entry,
+        and each entry is an OBJECT IDENTIFIER. The limit of 127 on the path length is the library's own
+        stricter API limit, not an RFC 5280 rule or an encoding limit.
+      ko: >-
+        빈틈은 프로젝트의 CTest 시험 151개에 LLVM 분기 커버리지를 걸어 찾았습니다. 검사들은 RFC 5280을
+        따릅니다. 키 사용에는 정의된 비트가 아홉 개 있고, `ExtKeyUsageSyntax`는 항목이 하나 이상인
+        시퀀스이며, 각 항목은 OBJECT IDENTIFIER입니다. 경로 길이 127 제한은 RFC 5280의 규칙이나 인코딩
+        한계가 아니라 라이브러리가 스스로 정한 더 엄격한 API 제한입니다.
+    found_by:
+      en: >-
+        Ran the existing suite with LLVM branch coverage and read all 752 rejection candidates it reported,
+        239 of them in `library/`; the rest are in the `tf-psa-crypto` submodule and out of scope for this
+        repository. Four public-API argument checks were chosen for one change. The `set_validity()` length
+        check was left out because the open PR #10959 already adds tests for it. Reading found no wrong
+        check.
+      ko: >-
+        기존 시험 묶음에 LLVM 분기 커버리지를 걸어, 나온 거절 후보 752개를 모두 읽었습니다. 그중 239개가
+        `library/`에 있고 나머지는 `tf-psa-crypto` 하위 저장소에 있어 이 저장소 PR의 범위 밖입니다. 공개 API
+        인자 검사 네 곳을 한 변경으로 골랐습니다. `set_validity()`의 길이 검사는 열린 PR #10959가 이미 시험을
+        더하고 있어 뺐습니다. 읽어서는 틀린 검사를 찾지 못했습니다.
+    fix:
+      en: >-
+        Adds one test case, `x509_set_invalid_parameters`, to `test_suite_x509write` (30 lines across the
+        `.function` and `.data` files) that calls each setter with the invalid argument and checks the exact
+        error code. No library code was changed. All four rejecting branches now count once, and disabling
+        each guard in turn makes the new case fail with the expected return-value mismatch.
+        `test_suite_x509write` passes 100/100 and the full CTest suite 151/151, with 0 compiler warnings
+        and the same `check_test_cases.py` result as the unmodified tree (0 errors, 14,353 warnings).
+      ko: >-
+        `test_suite_x509write`에 시험 사례 하나(`x509_set_invalid_parameters`, `.function`·`.data` 두 파일에
+        30줄)를 더해, 설정 함수마다 잘못된 인자를 넣고 정확한 오류 코드를 확인합니다. 라이브러리 코드는
+        바꾸지 않았습니다. 이제 거절 쪽 분기 네 곳이 각각 한 번씩 세어지고, 검사를 하나씩 무력화하면 새
+        사례가 기대한 반환값과 다르다며 실패합니다. `test_suite_x509write`는 100/100, 전체 CTest는
+        151/151로 통과하고, 컴파일러 경고는 0건이며 `check_test_cases.py` 결과(오류 0건, 경고 14,353건)는
+        고치지 않은 트리와 같습니다.
+
+  - project: strongSwan
+    repo: strongswan/strongswan
+    pr: 3258
+    title:
+      en: 'ml: Test the rejected side of the ML-DSA argument checks'
+      ko: 'ml: ML-DSA 인자 검사의 거부 쪽 시험하기'
+    type: test
+    cve: null
+    cvss: null
+    status: open
+    submitted: 2026-12-28
+    decided: null
+    defect:
+      en: >-
+        The `ml` plugin refuses bad arguments in twelve places that `test_ml_dsa` never makes fire. The
+        accepting side of each of those branches runs, but the rejecting side has an execution count of
+        zero. Fifteen of those branch outcomes are reachable through the public credential API.
+      ko: >-
+        `ml` 플러그인은 잘못된 인자를 12곳에서 거절하는데, `test_ml_dsa`는 그 거절을 한 번도 일으키지
+        않았습니다. 그 분기들의 받아들이는 쪽은 실행되지만 거절하는 쪽의 실행 횟수는 0입니다. 그 분기
+        결과 15개는 공개 자격 증명 API로 닿을 수 있습니다.
+    background:
+      en: >-
+        In a default build on OpenSSL 3.5 the `openssl` plugin answers ML-DSA and the `ml` plugin barely
+        runs: `ml_dsa_public_key.c` sits at 19.63% line coverage, against 78.61% for
+        `openssl_ml_dsa_public_key.c`. The measurement build is therefore `--disable-openssl --enable-ml`
+        plus the software crypto plugins, so that `ml` is the implementation under test. The checks cover
+        ML-DSA (FIPS 204) key loading in the three PKCS#8 private key forms (seed only, expanded key, and
+        seed plus expanded key), signature scheme and key type matching, and encoding requests.
+      ko: >-
+        OpenSSL 3.5의 기본 빌드에서는 `openssl` 플러그인이 ML-DSA를 맡아 `ml` 플러그인은 거의 돌지 않습니다.
+        `ml_dsa_public_key.c`의 줄 커버리지는 19.63%이고 `openssl_ml_dsa_public_key.c`는 78.61%입니다. 그래서
+        측정 빌드는 `--disable-openssl --enable-ml`에 소프트웨어 암호 플러그인을 더해, `ml`이 시험 대상
+        구현이 되게 했습니다. 검사들은 PKCS#8 개인키 세 형식(시드만, 확장 키, 시드와 확장 키)의 ML-DSA
+        (FIPS 204) 키 적재, 서명 방식과 키 종류의 일치, 부호화 요청을 다룹니다.
+    found_by:
+      en: >-
+        Built master `b969ce45d` with clang source-based coverage, ran the `ml_dsa` suite and listed every
+        branch outcome in `plugins/ml/*.c` with a zero count. Each was then checked for whether the public
+        credential API can reach it. The checks in `ml_bitpacker.c` could not be reached that way, so no
+        test was written for them, and one condition in `ml_dsa_private_key.c` (line 1072) is dead because
+        the plugin only registers the supported key types. Reading found no wrong check; the checks were
+        correct and only the tests were missing.
+      ko: >-
+        master `b969ce45d`를 clang 소스 기반 커버리지로 빌드해 `ml_dsa` 시험 묶음을 돌리고,
+        `plugins/ml/*.c`에서 횟수가 0인 분기 결과를 모두 뽑았습니다. 그다음 하나씩 공개 자격 증명 API로
+        닿는지 확인했습니다. `ml_bitpacker.c`의 검사들은 그 길로 닿지 않아 시험을 만들지 않았고,
+        `ml_dsa_private_key.c`의 1072행 조건 하나는 플러그인이 지원하는 키 종류만 등록해서 죽은
+        조건입니다. 읽어서는 틀린 검사를 찾지 못했습니다. 검사는 옳았고 시험만 없었습니다.
+    fix:
+      en: >-
+        One new test case, `ml_dsa_load_fail` in `test_ml_dsa.c`, drives all fifteen branch outcomes
+        through `lib->creds->create()`, `verify()`, `sign()`, `get_fingerprint()` and `get_encoding()`;
+        no library code was touched. Line coverage of `ml_dsa_public_key.c` rose from 79.21% to 82.01% and
+        its branch coverage from 70.41% to 74.56%; for `ml_dsa_private_key.c` the figures are 78.17% to
+        81.52% and 65.05% to 68.28%. Of 14 mutations that disable one guard at a time, nine are caught:
+        eight break a named assertion, and dropping the length check at `ml_dsa_private_key.c:1109` lets
+        an over-long key reach `memcpy()` and aborts the run with a heap corruption error. The other five
+        inputs are still refused by a neighbouring or later guard, so those assertions pin the chain of
+        checks and not a single line. `make check` passes in the measurement build and in a default build
+        with the `openssl` plugin enabled.
+      ko: >-
+        `test_ml_dsa.c`에 시험 사례 하나(`ml_dsa_load_fail`)를 더해, 분기 결과 15개를 모두
+        `lib->creds->create()`, `verify()`, `sign()`, `get_fingerprint()`, `get_encoding()`로 일으킵니다.
+        라이브러리 코드는 건드리지 않았습니다. `ml_dsa_public_key.c`의 줄 커버리지는 79.21%에서 82.01%로,
+        분기 커버리지는 70.41%에서 74.56%로 올랐고, `ml_dsa_private_key.c`는 줄 78.17%에서 81.52%로, 분기
+        65.05%에서 68.28%로 올랐습니다. 검사를 하나씩 끈 변이 14개 가운데 아홉 개가 잡힙니다. 여덟 개는
+        이름 붙은 단언이 깨지고, `ml_dsa_private_key.c:1109`의 길이 검사를 빼면 너무 긴 키가 `memcpy()`에
+        닿아 힙 손상 오류로 시험이 중단됩니다. 나머지 다섯 입력은 이웃하거나 뒤에 있는 검사가 여전히
+        거절하므로, 그 단언들은 한 줄이 아니라 검사 사슬을 고정합니다. `make check`는 측정 빌드와
+        `openssl` 플러그인을 켠 기본 빌드에서 모두 통과합니다.
+
+  - project: Botan
+    repo: randombit/botan
+    pr: 6294
+    title:
+      en: Annotate SLH-DSA and XMSS secret key material for constant-time checking
+      ko: SLH-DSA와 XMSS의 비밀 키 자료를 상수 시간 검사용으로 표시
+    type: hardening
+    cve: null
+    cvss: null
+    status: open
+    submitted: 2026-12-28
+    decided: null
+    defect:
+      en: >-
+        Botan's nightly valgrind job can tell whether a secret reaches a branch or a table index, but only
+        for values marked with `CT::poison`. SLH-DSA and XMSS (`src/lib/pubkey/slh_dsa/` and
+        `src/lib/pubkey/xmss/`) had no such annotation at all, so their secret keys were invisible to that
+        job, while HSS/LMS, the third hash-based scheme, is covered. Once they were annotated, valgrind also
+        flagged a comparison on secret bytes: `XMSS_Hash::keyed_engine()` decided whether its cached hash
+        engine was still valid with `std::equal` (a `memcmp`) over the key, and the `prf_keygen` slot is
+        keyed with `SK.seed`.
+      ko: >-
+        Botan의 야간 valgrind 작업은 비밀이 분기나 표 색인에 닿는지를 알아낼 수 있지만, `CT::poison`으로
+        표시한 값에 대해서만 그렇습니다. SLH-DSA와 XMSS(`src/lib/pubkey/slh_dsa/`,
+        `src/lib/pubkey/xmss/`)에는 이 표시가 하나도 없어 비밀 키가 그 작업에 보이지 않았고, 같은 해시 기반
+        서명인 HSS/LMS는 표시가 있었습니다. 표시를 넣자 valgrind가 비밀 바이트에 대한 비교도 하나 짚었습니다.
+        `XMSS_Hash::keyed_engine()`이 캐시한 해시 엔진이 아직 쓸 만한지를 키에 대한 `std::equal`(`memcmp`)로
+        정했고, `prf_keygen` 칸은 `SK.seed`를 키로 씁니다.
+    background:
+      en: >-
+        `CT::poison` marks a value as undefined for valgrind's memcheck, so a conditional jump or table
+        index that depends on it is reported; this is the constant-time check described in Botan's
+        side-channel documentation. SLH-DSA (FIPS 205) has two secrets, `SK.seed` and `SK.prf`, and XMSS
+        (RFC 8391) has a private seed and a PRF key. Values derived from them that end up in the signature,
+        or that the verifier recomputes from it (`R`, the FORS root, the hypertree roots), are public by
+        construction and have to be declassified explicitly.
+      ko: >-
+        `CT::poison`은 값을 valgrind memcheck에 '정의되지 않은 값'으로 알려, 그 값에 따라 갈리는 조건 분기나
+        표 색인을 보고하게 합니다. Botan의 부채널 문서에 나오는 상수 시간 검사가 이것입니다. SLH-DSA
+        (FIPS 205)의 비밀은 `SK.seed`와 `SK.prf` 둘이고, XMSS(RFC 8391)의 비밀은 개인 시드와 PRF 키입니다.
+        이 비밀에서 나온 값 중 서명에 실리거나 검증자가 서명에서 다시 계산하는 것(`R`, FORS 루트,
+        하이퍼트리 루트)은 설계상 공개이므로 표시를 따로 풀어야 합니다.
+    found_by:
+      en: >-
+        Checked which public-key modules carry `CT::poison`, `CT::scoped_poison` or `_const_time_poison`
+        annotations and found none in `slh_dsa` and `xmss`. With the secrets poisoned but no public boundary
+        declared, signing through the public `PK_Signer` API under valgrind reported 17 contexts for SLH-DSA
+        and 40 for XMSS, all on
+        comparisons of values that the signature itself reveals, as argued in the PR; naming those public
+        boundaries removed them. Running Botan's own tests under valgrind then flagged the key comparison in
+        `keyed_engine()`, which the first harness had missed because a single signature never reaches it:
+        signing twice with the same key does.
+      ko: >-
+        어느 공개키 부분이 `CT::poison`·`CT::scoped_poison`·`_const_time_poison` 표시를 갖는지 확인해
+        `slh_dsa`와 `xmss`에 하나도 없음을 찾았습니다. 비밀만 표시하고 공개 경계는 선언하지 않은 채 공개
+        `PK_Signer` API로 서명하며 valgrind를 돌리자 SLH-DSA에서 17개, XMSS에서 40개 맥락이 보고됐습니다.
+        PR에서 논증한 대로 모두
+        서명 자체가 드러내는 값에 대한 비교였고, 그 공개 경계를 이름으로 선언하자 사라졌습니다. 이어
+        Botan 자체 시험을 valgrind로 돌리자 `keyed_engine()`의 키 비교가 걸렸습니다. 처음 쓴 시험 틀은 서명을
+        한 번만 해서 그 비교에 닿지 못했고, 같은 키로 두 번 서명하면 닿습니다.
+    fix:
+      en: >-
+        Three commits: SLH-DSA poisons `SK.seed` and `SK.prf` and declassifies `R`, the FORS root and each
+        hypertree XMSS root; the XMSS cache comparison now uses `CT::is_equal` and branches only on its
+        unpoisoned result; XMSS poisons its private seed and PRF key and declassifies the per-signature
+        randomness and the finished signature. The annotations compile to nothing unless the library is
+        built with valgrind support, and no timing difference was measured for the comparison: over 1,889
+        instrumented calls its two operands were never unequal. Under valgrind 3.28.1 (aarch64, GCC 13.3),
+        SLH-DSA-SHAKE-128f, -128s and -192f and XMSS-SHAKE_10_256 and XMSS-SHA2_10_256 (two signatures
+        each) report 0 errors, and three deliberately added secret-dependent branches are each caught at
+        their own file and line. The 3,402 tests of the SLH-DSA and XMSS suites pass. XMSS key generation,
+        serialization and XMSS^MT (#6282) are not annotated by this series.
+      ko: >-
+        커밋은 셋입니다. SLH-DSA는 `SK.seed`와 `SK.prf`를 표시하고 `R`, FORS 루트, 하이퍼트리의 각 XMSS
+        루트는 표시를 풉니다. XMSS 캐시 비교는 `CT::is_equal`을 쓰고 표시를 푼 결과로만 분기합니다. XMSS는
+        개인 시드와 PRF 키를 표시하고 서명마다 새로 정하는 난수와 완성된 서명은 표시를 풉니다. 이 표시들은
+        라이브러리를 valgrind 지원으로 빌드하지 않으면 아무 코드도 만들지 않습니다. 그 비교에서 실행 시간
+        차이를 잰 적은 없습니다. 계측한 호출 1,889번에서 두 피연산자가 달랐던 적이 없었습니다. valgrind
+        3.28.1(aarch64, GCC 13.3)에서 SLH-DSA-SHAKE-128f·128s·192f와 XMSS-SHAKE_10_256·XMSS-SHA2_10_256(각
+        서명 두 번)은 오류 0건이고, 일부러 넣은 비밀 의존 분기 셋은 각자의 파일과 줄에서 잡힙니다.
+        SLH-DSA와 XMSS 시험 묶음의 시험 3,402개는 통과합니다. XMSS 키 생성, 직렬화, XMSS^MT(#6282)는 이
+        변경에서 표시하지 않았습니다.
+
 repos:
   - project: OpenSSL
     repo: openssl/openssl
@@ -3497,6 +3858,14 @@ repos:
     focus:
       en: Whether the argument-validation checks are ever driven to reject, measured from branch coverage rather than line counts
       ko: 인자 검증 검사가 실제로 거절까지 가 보는지(줄 수가 아니라 분기 커버리지로 측정)
+  - project: strongSwan
+    repo: strongswan/strongswan
+    about:
+      en: The IPsec and IKEv2 implementation shipped as the default by Debian, Ubuntu, Fedora, RHEL and SUSE
+      ko: 데비안·우분투·페도라·RHEL·SUSE 가 기본으로 싣는 IPsec·IKEv2 구현
+    focus:
+      en: The plugin's own ML-DSA implementation (FIPS 204), and whether its argument checks are ever driven to reject
+      ko: 자체 ML-DSA 구현(FIPS 204)과, 그 인자 검사가 실제로 거절까지 가 보는지
 vulnerabilities:
   - label: VR-2
     public: true
