@@ -3609,7 +3609,7 @@ vulnerabilities:
       en: GitHub private vulnerability report
       ko: GitHub 비공개 취약점 보고
     status: published
-    cve: null
+    cve: CVE-2026-161304
     cvss: null
     repo: digitalbazaar/forge
     advisory: https://github.com/digitalbazaar/forge/security/advisories/GHSA-fmgx-xj44-xhxr
