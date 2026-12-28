@@ -3950,3 +3950,30 @@ vulnerabilities:
     status: triage
     cve: null
     cvss: null
+  - label: VR-39
+    public: false
+    submitted: 2026-12-28
+    channel:
+      en: Project security contact (email)
+      ko: 프로젝트 보안 연락처(메일)
+    status: triage
+    cve: null
+    cvss: null
+  - label: VR-40
+    public: false
+    submitted: 2026-12-28
+    channel:
+      en: Project security contact (email)
+      ko: 프로젝트 보안 연락처(메일)
+    status: triage
+    cve: null
+    cvss: null
+  - label: VR-41
+    public: false
+    submitted: 2026-12-28
+    channel:
+      en: GitHub private vulnerability reporting
+      ko: GitHub 비공개 취약점 보고
+    status: triage
+    cve: null
+    cvss: null
