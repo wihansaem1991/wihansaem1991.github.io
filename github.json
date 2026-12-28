@@ -639,6 +639,25 @@
   },
   "url": "https://github.com/RustCrypto/signatures/pull/1493"
  },
+ "arkworks-rs/algebra#1209": {
+  "approvals": [],
+  "live": {
+   "checks": {
+    "fail": 2,
+    "pass": 36,
+    "pending": 0
+   },
+   "ci_waiting": 0,
+   "draft": false,
+   "ended": null,
+   "first_response": null,
+   "last_response": null,
+   "opened": "2026-12-28",
+   "stage": "review"
+  },
+  "merge": null,
+  "url": "https://github.com/arkworks-rs/algebra/pull/1209"
+ },
  "cloudflare/quiche#3024": {
   "approvals": [],
   "live": {
@@ -657,6 +676,25 @@
   },
   "merge": null,
   "url": "https://github.com/cloudflare/quiche/pull/3024"
+ },
+ "ethereum/c-kzg-4844#692": {
+  "approvals": [],
+  "live": {
+   "checks": {
+    "fail": 0,
+    "pass": 1,
+    "pending": 0
+   },
+   "ci_waiting": 12,
+   "draft": false,
+   "ended": null,
+   "first_response": null,
+   "last_response": null,
+   "opened": "2026-12-28",
+   "stage": "ci_approval"
+  },
+  "merge": null,
+  "url": "https://github.com/ethereum/c-kzg-4844/pull/692"
  },
  "latchset/kryoptic#566": {
   "approvals": [],
@@ -1479,6 +1517,25 @@
   },
   "url": "https://github.com/p11-glue/p11-kit/pull/797"
  },
+ "p11-glue/p11-kit#829": {
+  "approvals": [],
+  "live": {
+   "checks": {
+    "fail": 0,
+    "pass": 0,
+    "pending": 0
+   },
+   "ci_waiting": 5,
+   "draft": false,
+   "ended": null,
+   "first_response": null,
+   "last_response": null,
+   "opened": "2026-12-28",
+   "stage": "ci_approval"
+  },
+  "merge": null,
+  "url": "https://github.com/p11-glue/p11-kit/pull/829"
+ },
  "pq-code-package/slhdsa-c#67": {
   "approvals": [],
   "live": {
@@ -1592,6 +1649,25 @@
   },
   "merge": null,
   "url": "https://github.com/schwabe/ics-openvpn/pull/1941"
+ },
+ "stellar/rs-soroban-env#1786": {
+  "approvals": [],
+  "live": {
+   "checks": {
+    "fail": 0,
+    "pass": 2,
+    "pending": 0
+   },
+   "ci_waiting": 1,
+   "draft": false,
+   "ended": null,
+   "first_response": null,
+   "last_response": null,
+   "opened": "2026-12-28",
+   "stage": "ci_approval"
+  },
+  "merge": null,
+  "url": "https://github.com/stellar/rs-soroban-env/pull/1786"
  },
  "tpm2-software/tpm2-tss#3198": {
   "approvals": [

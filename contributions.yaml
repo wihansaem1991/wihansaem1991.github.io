@@ -3241,6 +3241,50 @@ entries:
         새 도우미를 만들지 않고 기존 해제 함수들을 써서 조기 반환 앞에 해제를 넣었습니다. 수정 전 누수 6건이
         수정 뒤 사라지고, 한 파일만 되돌리면 같은 바이트 수로 다시 납니다. 관련 시험 15개가 통과합니다.
 
+  - project: c-kzg-4844
+    repo: ethereum/c-kzg-4844
+    pr: 692
+    title:
+      en: 'test: cover the rejection paths that the C test suite never took'
+      ko: 'test: C 시험이 한 번도 가 보지 않은 거부 경로 덮기'
+    type: test
+    cve: null
+    cvss: null
+    status: open
+    submitted: 2026-12-28
+    decided: null
+    defect:
+      en: The suite passed 93 tests at 91.34% line coverage, but 22 argument-validation
+        checks had never once been false - no test drove any of them to reject anything.
+        A bound that is never exercised is a bound nobody has confirmed fires.
+      ko: 시험 93개가 줄 커버리지 91.34%로 통과하고 있었지만, 인자 검증 검사 22곳은 한 번도 거짓이 된 적이 없었습니다. 어떤 시험도
+        그 검사가 무언가를 거절하게 만들지 않았다는 뜻입니다. 한 번도 작동해 본 적 없는 상한은 작동한다는 것을 아무도 확인하지 않은
+        상한입니다.
+    background:
+      en: Line counts hide this. For a one-line rejection the count is how many times
+        the condition was evaluated, not how many times it rejected - 128 against 0
+        for the cell-index check. The llvm-cov branch regions separate the two. To
+        show these are load-bearing guards and not dead conditions, deleting the cell-index
+        check let the new tests reach a one-byte heap write under AddressSanitizer,
+        and deleting either recovery check reached an assertion.
+      ko: 줄 수로는 이것이 가려집니다. 한 줄짜리 거절에서 줄 수는 그 조건이 평가된 횟수이지 거절한 횟수가 아닙니다 - 셀 색인 검사는
+        128 대 0이었습니다. llvm-cov의 분기 구역이 둘을 가릅니다. 이 검사들이 죽은 조건이 아니라 실제로 받치고 있음을 보이려고 셀
+        색인 검사를 지워 보니 새 시험이 AddressSanitizer에서 1바이트 힙 쓰기까지 닿았고, 복구 쪽 검사 둘은 각각 단언에 닿았습니다.
+    found_by:
+      en: Measured the rejection side of every validation branch with the repository's
+        own coverage target, then read all 22 candidates by hand - every one turned
+        out to be a correct check with no test behind it.
+      ko: 저장소 자신의 커버리지 목표로 모든 검증 분기의 거부 쪽을 재고, 후보 22건을 전수로 손수 읽었습니다. 전부 옳은 검사였고 뒤에
+        시험만 없었습니다.
+    fix:
+      en: 30 tests covering 21 of the 22 checks - cell and index validation, FFT lengths,
+        recovery helpers and trusted-setup loading - with no library code changed.
+        The remaining check is always false with the current constants, so no test
+        was invented for it. Coverage went 91.34% to 94.46%, with fft.c and recovery.c
+        reaching 100%.
+      ko: 검사 22곳 가운데 21곳을 덮는 시험 30개입니다(셀·색인 검증, FFT 길이, 복구 보조, 신뢰 설정 적재). 라이브러리 코드는
+        한 줄도 바꾸지 않았습니다. 남은 한 곳은 현재 상수에서 항상 거짓이라 억지로 시험을 만들지 않았습니다. 커버리지는 91.34%에서
+        94.46%로, fft.c와 recovery.c는 100%가 됐습니다.
 repos:
   - project: OpenSSL
     repo: openssl/openssl
@@ -3445,6 +3489,14 @@ repos:
       en: Outputs of the BLS12-381 host functions, compared with the host's own curve checks
       ko: BLS12-381 호스트 함수의 출력을 호스트 자신의 곡선 검증 함수와 대조
 
+  - project: c-kzg-4844
+    repo: ethereum/c-kzg-4844
+    about:
+      en: The C library for the KZG commitments Ethereum uses for blob transactions; most execution clients wrap it
+      ko: 이더리움이 blob 거래에 쓰는 KZG 약정의 C 라이브러리(실행 클라이언트 대부분이 이것을 감싸 쓴다)
+    focus:
+      en: Whether the argument-validation checks are ever driven to reject, measured from branch coverage rather than line counts
+      ko: 인자 검증 검사가 실제로 거절까지 가 보는지(줄 수가 아니라 분기 커버리지로 측정)
 vulnerabilities:
   - label: VR-2
     public: true
