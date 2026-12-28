@@ -3094,6 +3094,153 @@ entries:
         프레임을 만들 때 값을 일련번호로 제한했습니다. 수정을 되돌리면 실패하는 단위 시험과 연결 단위 시험(CUBIC·BBR2)을
         붙였습니다.
 
+  - project: arkworks algebra
+    repo: arkworks-rs/algebra
+    pr: 1209
+    title:
+      en: Return the identity point for the exceptional inputs of `IsogenyMap`
+      ko: "`IsogenyMap`의 예외 입력에서 항등원을 돌려주기"
+    type: bugfix
+    cve: null
+    cvss: null
+    status: open
+    submitted: 2026-12-28
+    decided: null
+    defect:
+      en: >-
+        `IsogenyMap::apply` hands the caller a point that is not on the curve when the denominator of
+        the isogeny's rational map is zero: `batch_inversion` leaves a zero as zero, so the map divides
+        by nothing and keeps going. RFC 9380 Section 6.6.3 asks for the identity point on such inputs.
+        On a codomain whose `ZeroFlag` is `()`, `(0, 0)` happens to be the identity and today's result is
+        right; on a codomain with `ZeroFlag = bool`, or when only one of the two denominators is zero,
+        the result is a point off the curve.
+      ko: >-
+        `IsogenyMap::apply`는 아이소제니 유리함수의 분모가 0이 되는 예외 입력에서 곡선 위에 있지 않은 점을
+        호출자에게 돌려줍니다. `batch_inversion`이 0을 0으로 그대로 두기 때문에 나눗셈이 일어나지 않은 채
+        계산이 이어집니다. RFC 9380 6.6.3절은 그런 입력에 항등원을 요구합니다. 공역의 `ZeroFlag`가 `()`인
+        곡선에서는 `(0, 0)`이 우연히 항등원이라 지금 결과가 맞지만, `ZeroFlag = bool`인 공역이나 두 분모 중
+        하나만 0인 경우에는 곡선 밖 점이 나옵니다.
+    background:
+      en: >-
+        RFC 9380 hash-to-curve, its simplified SWU map and the 11-isogeny used for BLS12-381 G1, plus the
+        property that `batch_inversion` leaves zeros untouched. This is the standards-conformance angle of
+        post-quantum cryptography and module validation work: does the implementation honour the exception
+        handling the specification asks for?
+      ko: >-
+        RFC 9380 hash-to-curve의 simplified SWU와 BLS12-381 G1의 11-아이소제니, 그리고 `batch_inversion`이
+        0은 0으로 둔다는 성질입니다. 양자내성 암호·암호 모듈 검증에서 해 온 표준 적합성 확인(규격이 요구하는
+        예외 처리를 구현이 지키는가) 각도입니다.
+    found_by:
+      en: >-
+        A Soroban host function returned 96 zero bytes on some inputs, and the same host's own curve check
+        rejected that output; tracing it upstream led to this library.
+      ko: >-
+        Stellar의 Soroban 호스트 함수가 어떤 입력에서 96바이트 전부 0을 돌려주고 그 출력을 같은 호스트의 곡선
+        검증기가 거부하는 것을 보고, 상류 라이브러리까지 거슬러 올라가 원인을 찾았습니다.
+    fix:
+      en: >-
+        Test both denominators for zero explicitly, without leaning on the behaviour of `batch_inversion`,
+        and return `Affine::identity()`. Two isogeny maps over a toy curve on F127, one whose x denominator
+        and one whose y denominator vanishes, serve as the regression test: revert the change and the point
+        `(0, 2)` comes out off the curve and the test fails.
+      ko: >-
+        두 분모를 `batch_inversion`의 성질에 기대지 않고 명시적으로 0인지 판정한 뒤 `Affine::identity()`를
+        돌려줍니다. F127 장난감 곡선 위에 x 분모만·y 분모만 0이 되는 아이소제니 맵 둘을 두어 회귀 시험을
+        붙였습니다. 수정을 되돌리면 곡선 밖 점 `(0, 2)`가 나와 시험이 깨집니다.
+
+  - project: Soroban host
+    repo: stellar/rs-soroban-env
+    pr: 1786
+    title:
+      en: Check that `map_fp_to_g1` returns a point on the curve
+      ko: "`map_fp_to_g1`이 곡선 위 점을 돌려주는지 검사하기"
+    type: hardening
+    cve: null
+    cvss: null
+    status: open
+    submitted: 2026-12-28
+    decided: null
+    defect:
+      en: >-
+        The host function `bls12_381_map_fp_to_g1` returns 96 zero bytes on 16 inputs, and that value is
+        one the same host's `bls12_381_g1_is_on_curve` reports as not being a point on the curve. A contract
+        chooses the input in full, so those 16 values are within a caller's reach.
+      ko: >-
+        호스트 함수 `bls12_381_map_fp_to_g1`이 16개 입력에서 96바이트 0을 돌려주는데, 그 값은 같은 호스트의
+        `bls12_381_g1_is_on_curve`가 곡선 위 점이 아니라고 판정하는 값입니다. 계약이 입력을 통째로 고르므로
+        그 16개를 고를 수 있습니다.
+    background:
+      en: >-
+        The same root as the arkworks entry above, RFC 9380 Section 6.6.3. The 16 values are every simplified
+        SWU preimage of the kernel of the BLS12-381 G1 11-isogeny, and none of them show up in 20,000 random
+        inputs.
+      ko: >-
+        위 arkworks 건과 같은 뿌리(RFC 9380 6.6.3절)입니다. 16개는 BLS12-381 G1 11-아이소제니 커널의
+        simplified SWU 역상 전부이고, 무작위 2만 개에서는 나오지 않습니다.
+    found_by:
+      en: >-
+        Narrowed the host function's input space down to the specification's exception condition, then
+        confirmed the result against the host's own verification function.
+      ko: >-
+        호스트 함수의 입력 공간을 규격의 예외 조건으로 좁혀 들어가 찾았고, 호스트 자신의 검증 함수와 대조해
+        확인했습니다.
+    fix:
+      en: >-
+        Check that the result is a point on the curve before returning it and reject it with the same error
+        the existing deserialization path uses, without adding a new one; 16 exceptional-input vectors come
+        with it. The check raises metering a little (G1 +0.19%, G2 +0.32%, memory unchanged), so whether it
+        needs protocol-version gating is left to the maintainers.
+      ko: >-
+        돌려주기 전에 곡선 위 점인지 검사하고, 아니면 기존 역직렬화 경로와 같은 오류로 거부합니다(새 오류를
+        만들지 않았습니다). 예외 입력 시험 16벡터를 붙였습니다. 이 검사가 계량을 조금 늘리므로(G1 +0.19%·G2
+        +0.32%, 메모리는 그대로) 프로토콜 판 게이팅이 필요한지는 메인테이너 판단에 맡겼습니다.
+
+  - project: p11-kit
+    repo: p11-glue/p11-kit
+    pr: 829
+    title:
+      en: "trust: free allocations before the early-return macros"
+      ko: "trust: 조기 반환 앞에서 할당을 해제하기"
+    type: hardening
+    cve: null
+    cvss: null
+    status: open
+    submitted: 2026-12-28
+    decided: null
+    defect:
+      en: >-
+        Thirty-four early returns across five files and fourteen functions in `trust/` leave the allocations
+        made before them unfreed. Three of those sites are reachable with a single certificate supplied by
+        someone else.
+      ko: >-
+        `trust/` 다섯 파일·열네 함수의 조기 반환 34곳이 그 전에 한 할당을 풀지 않습니다. 남이 준 인증서 한
+        장이면 닿는 자리가 셋 있습니다.
+    background:
+      en: >-
+        A 2018 change swept the same pattern out of nine files but left these five out. The hard part was
+        not adding `free` but telling who owns what: the attribute builder clears its input itself when it
+        fails, so a release added at that site would be a double free. Of 143 candidates found mechanically,
+        34 were real.
+      ko: >-
+        2018년에 같은 무늬를 아홉 파일에서 쓸어 낸 수정이 있었는데 이 다섯 파일이 빠져 있었습니다. 까다로운
+        대목은 `free`를 넣는 것이 아니라 소유권을 가리는 것이었습니다. 속성 빌더가 실패할 때 입력을 스스로
+        지우므로, 그 자리에 해제를 더하면 이중 해제가 됩니다. 기계적으로 찾은 후보 143건 중 실제는 34곳이었습니다.
+    found_by:
+      en: >-
+        Reproduced the leaks with a memory error checker (ASan/LSan), then read through the whole repository
+        to collect every instance of the same pattern.
+      ko: >-
+        메모리 오류 검사기(ASan/LSan)로 누수를 재현하고, 저장소 전체를 직독으로 훑어 같은 무늬를 전수로
+        모았습니다.
+    fix:
+      en: >-
+        Release before each early return using the existing free functions, without adding a new helper.
+        Six leaks present before the change are gone after it, and reverting one file brings them back with
+        the same byte counts; 15 related tests pass.
+      ko: >-
+        새 도우미를 만들지 않고 기존 해제 함수들을 써서 조기 반환 앞에 해제를 넣었습니다. 수정 전 누수 6건이
+        수정 뒤 사라지고, 한 파일만 되돌리면 같은 바이트 수로 다시 납니다. 관련 시험 15개가 통과합니다.
+
 repos:
   - project: OpenSSL
     repo: openssl/openssl
@@ -3281,6 +3428,22 @@ repos:
     focus:
       en: Connection migration and connection ID rotation driven by a hostile peer
       ko: 상대가 몰아붙이는 연결 이동·연결 ID 교체 처리
+  - project: arkworks algebra
+    repo: arkworks-rs/algebra
+    about:
+      en: Rust library of finite fields, elliptic curves and pairings used by many zero-knowledge projects
+      ko: 영지식 증명 쪽에서 널리 쓰는 Rust 유한체·타원곡선·페어링 라이브러리
+    focus:
+      en: Exception handling that RFC 9380 hash-to-curve asks for, including the isogeny map
+      ko: RFC 9380 hash-to-curve가 요구하는 예외 처리(아이소제니 맵 포함)
+  - project: Soroban host
+    repo: stellar/rs-soroban-env
+    about:
+      en: The host environment of Stellar's Soroban smart contracts, in Rust, including its BLS12-381 host functions
+      ko: Stellar Soroban 스마트 계약의 Rust 호스트 환경(BLS12-381 호스트 함수 포함)
+    focus:
+      en: Outputs of the BLS12-381 host functions, compared with the host's own curve checks
+      ko: BLS12-381 호스트 함수의 출력을 호스트 자신의 곡선 검증 함수와 대조
 
 vulnerabilities:
   - label: VR-2
