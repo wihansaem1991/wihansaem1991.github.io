@@ -155,6 +155,25 @@
   "merge": null,
   "url": "https://github.com/Mbed-TLS/mbedtls/pull/11077"
  },
+ "Mbed-TLS/mbedtls#11165": {
+  "approvals": [],
+  "live": {
+   "checks": {
+    "fail": 0,
+    "pass": 2,
+    "pending": 0
+   },
+   "ci_waiting": 0,
+   "draft": false,
+   "ended": null,
+   "first_response": null,
+   "last_response": null,
+   "opened": "2026-12-28",
+   "stage": "review"
+  },
+  "merge": null,
+  "url": "https://github.com/Mbed-TLS/mbedtls/pull/11165"
+ },
  "OpenSC/OpenSC#3917": {
   "approvals": [
    {
@@ -974,6 +993,44 @@
   },
   "url": "https://github.com/libssh2/libssh2/pull/2762"
  },
+ "libssh2/libssh2#2810": {
+  "approvals": [],
+  "live": {
+   "checks": {
+    "fail": 1,
+    "pass": 86,
+    "pending": 0
+   },
+   "ci_waiting": 0,
+   "draft": false,
+   "ended": null,
+   "first_response": null,
+   "last_response": null,
+   "opened": "2026-12-28",
+   "stage": "review"
+  },
+  "merge": null,
+  "url": "https://github.com/libssh2/libssh2/pull/2810"
+ },
+ "libssh2/libssh2#2814": {
+  "approvals": [],
+  "live": {
+   "checks": {
+    "fail": 2,
+    "pass": 85,
+    "pending": 0
+   },
+   "ci_waiting": 0,
+   "draft": false,
+   "ended": null,
+   "first_response": null,
+   "last_response": null,
+   "opened": "2026-12-28",
+   "stage": "review"
+  },
+  "merge": null,
+  "url": "https://github.com/libssh2/libssh2/pull/2814"
+ },
  "mitmproxy/mitmproxy#8548": {
   "approvals": [],
   "live": {
@@ -1574,6 +1631,25 @@
   "merge": null,
   "url": "https://github.com/randombit/botan/pull/6082"
  },
+ "randombit/botan#6294": {
+  "approvals": [],
+  "live": {
+   "checks": {
+    "fail": 0,
+    "pass": 0,
+    "pending": 0
+   },
+   "ci_waiting": 2,
+   "draft": false,
+   "ended": null,
+   "first_response": null,
+   "last_response": null,
+   "opened": "2026-12-28",
+   "stage": "ci_approval"
+  },
+  "merge": null,
+  "url": "https://github.com/randombit/botan/pull/6294"
+ },
  "schwabe/ics-openvpn#1936": {
   "approvals": [],
   "live": {
@@ -1668,6 +1744,25 @@
   },
   "merge": null,
   "url": "https://github.com/stellar/rs-soroban-env/pull/1786"
+ },
+ "strongswan/strongswan#3258": {
+  "approvals": [],
+  "live": {
+   "checks": {
+    "fail": 1,
+    "pass": 1,
+    "pending": 0
+   },
+   "ci_waiting": 8,
+   "draft": false,
+   "ended": null,
+   "first_response": null,
+   "last_response": null,
+   "opened": "2026-12-28",
+   "stage": "ci_approval"
+  },
+  "merge": null,
+  "url": "https://github.com/strongswan/strongswan/pull/3258"
  },
  "tpm2-software/tpm2-tss#3198": {
   "approvals": [
