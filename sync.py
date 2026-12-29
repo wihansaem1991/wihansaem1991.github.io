@@ -178,12 +178,16 @@ def gitlab_evidence(e):
 def gitlab_live(e):
     mr, approvals, pipelines = gitlab(e)
     counts = {"pass": 0, "fail": 0, "pending": 0}
-    head = pipelines[0]["sha"] if pipelines else None
-    for p in pipelines:
-        if p.get("sha") != head:
-            continue
-        s = p.get("status")
-        counts["pass" if s == "success" else "fail" if s in ("failed", "canceled") else "pending"] += 1
+    # GitLab reruns a pipeline on the same commit, and the list comes back in neither id nor
+    # time order, so take the newest run of the newest commit rather than pipelines[0] and
+    # rather than every run of that commit. Counting them all reported !2238 as "fail 2,
+    # pass 1" on 2026-12-29 while its current pipeline was green.
+    newest = max(pipelines, key=lambda p: p.get("created_at") or "", default=None)
+    if newest:
+        same = [p for p in pipelines if p.get("sha") == newest.get("sha")]
+        current = max(same, key=lambda p: p.get("created_at") or "")
+        s = current.get("status")
+        counts["pass" if s == "success" else "fail" if s in ("failed", "canceled") else "pending"] = 1
     if mr.get("state") == "merged":
         stage = "merged"
     elif mr.get("state") == "closed":
