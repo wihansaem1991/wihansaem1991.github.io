@@ -757,7 +757,7 @@
   "approvals": [],
   "live": {
    "checks": {
-    "fail": 2,
+    "fail": 3,
     "pass": 0,
     "pending": 0
    },
@@ -777,7 +777,7 @@
   "live": {
    "checks": {
     "fail": 2,
-    "pass": 0,
+    "pass": 1,
     "pending": 0
    },
    "ci_waiting": 0,
