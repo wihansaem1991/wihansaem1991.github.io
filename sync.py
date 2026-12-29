@@ -328,7 +328,10 @@ def main():
     text = open(DATA, encoding="utf-8").read()
     data = yaml.safe_load(text)
     owner = data["owner"]["github"]
-    known = {(e["repo"], int(e["pr"])) for e in data.get("entries") or []}
+    # only GitHub entries take part here: the set is compared against pull request numbers,
+    # and a Phabricator revision is named "D356239"
+    known = {(e["repo"], int(e["pr"])) for e in data.get("entries") or []
+             if str(e.get("pr", "")).isdigit()}
 
     changed = []
     split = blocks(text, "entries", "project")
@@ -336,6 +339,10 @@ def main():
         head, items, tail = split
         for i, block in enumerate(items):
             e = parse(block)
+            if e.get("phabricator"):
+                # Mozilla's Conduit API needs a token, so the status of a Phabricator
+                # revision is whatever contributions.yaml says until someone edits it.
+                continue
             if e.get("gerrit"):
                 status, date, _ = gerrit_state(e)
             elif e.get("gitlab"):
@@ -382,7 +389,13 @@ def main():
     links = {}
     for e in data.get("entries") or []:
         key = f"{e['repo']}#{e['pr']}"
-        if e.get("gerrit"):
+        if e.get("phabricator"):
+            links[key] = {"pr": e["phabricator"], "approvals": [], "merge": None, "files": "",
+                          "live": {"stage": e.get("status") or "open", "draft": False,
+                                   "opened": str(e.get("submitted") or "")[:10], "ended": None,
+                                   "first_response": None, "last_response": None,
+                                   "checks": {"pass": 0, "fail": 0, "pending": 0}, "ci_waiting": 0}}
+        elif e.get("gerrit"):
             links[key] = {**gerrit_evidence(e), "live": gerrit_live(e)}
         elif e.get("gitlab"):
             links[key] = {**gitlab_evidence(e), "live": gitlab_live(e)}

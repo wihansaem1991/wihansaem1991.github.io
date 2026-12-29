@@ -193,12 +193,17 @@ def approver_links(e, ev):
 
 
 def pr_url(e):
-    """The pull request on GitHub, or the change on Gerrit for entries with a `gerrit:` link."""
-    return e.get("gerrit") or f'https://github.com/{e["repo"]}/pull/{e["pr"]}'
+    """Where the change lives: GitHub, or Gerrit / Phabricator for entries that name one."""
+    return (e.get("gerrit") or e.get("phabricator")
+            or f'https://github.com/{e["repo"]}/pull/{e["pr"]}')
 
 
 def pr_label(e):
-    return f'Gerrit {e["pr"]}' if e.get("gerrit") else f'#{e["pr"]}'
+    if e.get("gerrit"):
+        return f'Gerrit {e["pr"]}'
+    if e.get("phabricator"):
+        return str(e["pr"])  # already reads like D356239
+    return f'#{e["pr"]}'
 
 
 def anchor(e):
@@ -254,7 +259,7 @@ def ci_cell(e, ev):
 def evidence_cell(e, lang, ev):
     t = UI[lang]["ev"]
     url = pr_url(e)
-    if e.get("gerrit"):  # the change page on Gerrit shows the description and the files together
+    if e.get("gerrit") or e.get("phabricator"):  # those pages show the description and the files together
         parts = [ext(url, pr_label(e))]
     else:
         parts = [ext(url, f'{t["pr"]} {pr_label(e)}'), ext(url + "/files", t["files"])]
@@ -370,7 +375,7 @@ def win_entry(e, lang, ev):
     dl = "".join(
         f'<dt>{t["dt"][k]}</dt><dd>{cve_cell(e.get("cve"), e.get("cvss")) if k == "cve" else text(pick(e[k], lang))}</dd>'
         for k in keys if k == "cve" or e.get(k))
-    parts = [ext(url, pr_label(e))] + ([] if e.get("gerrit") else [ext(url + "/files", t["ev"]["files"])])
+    parts = [ext(url, pr_label(e))] + ([] if e.get("gerrit") or e.get("phabricator") else [ext(url + "/files", t["ev"]["files"])])
     parts += [f'{t["ev"]["landed"]} {c}' for c in landed_links(e, ev)]
     appr = approver_links(e, ev)
     if appr:

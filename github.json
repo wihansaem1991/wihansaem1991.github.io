@@ -474,6 +474,44 @@
   "merge": null,
   "url": "https://gerrit.openvpn.net/c/openvpn/+/2473"
  },
+ "OpenVPN/openvpn#2504": {
+  "approvals": [],
+  "live": {
+   "checks": {
+    "fail": 0,
+    "pass": 0,
+    "pending": 0
+   },
+   "ci_waiting": 0,
+   "draft": false,
+   "ended": null,
+   "first_response": null,
+   "last_response": null,
+   "opened": "2026-12-29",
+   "stage": "review"
+  },
+  "merge": null,
+  "url": "https://gerrit.openvpn.net/c/openvpn/+/2504"
+ },
+ "OpenVPN/openvpn#2505": {
+  "approvals": [],
+  "live": {
+   "checks": {
+    "fail": 0,
+    "pass": 0,
+    "pending": 0
+   },
+   "ci_waiting": 0,
+   "draft": false,
+   "ended": null,
+   "first_response": null,
+   "last_response": null,
+   "opened": "2026-12-29",
+   "stage": "review"
+  },
+  "merge": null,
+  "url": "https://gerrit.openvpn.net/c/openvpn/+/2505"
+ },
  "RustCrypto/AEADs#894": {
   "approvals": [],
   "live": {
@@ -1126,6 +1164,26 @@
   "merge": null,
   "url": "https://github.com/mitmproxy/mitmproxy/pull/8548"
  },
+ "nss-dev/nss#D356239": {
+  "approvals": [],
+  "files": "",
+  "live": {
+   "checks": {
+    "fail": 0,
+    "pass": 0,
+    "pending": 0
+   },
+   "ci_waiting": 0,
+   "draft": false,
+   "ended": null,
+   "first_response": null,
+   "last_response": null,
+   "opened": "2026-12-30",
+   "stage": "open"
+  },
+  "merge": null,
+  "pr": "https://phabricator.services.mozilla.com/D356239"
+ },
  "open-quantum-safe/liboqs#2665": {
   "approvals": [
    {
@@ -1329,11 +1387,11 @@
    },
    "ci_waiting": 0,
    "draft": false,
-   "ended": null,
+   "ended": "2026-12-29",
    "first_response": "2026-11-28",
-   "last_response": "2026-11-28",
+   "last_response": "2026-12-29",
    "opened": "2026-10-28",
-   "stage": "approved_pending"
+   "stage": "closed"
   },
   "merge": null,
   "url": "https://github.com/openssl/openssl/pull/33426"
@@ -1570,7 +1628,13 @@
   "url": "https://github.com/openssl/openssl/pull/33799"
  },
  "openssl/openssl#34079": {
-  "approvals": [],
+  "approvals": [
+   {
+    "by": "fwh-dc",
+    "date": "2026-12-29",
+    "url": "https://github.com/openssl/openssl/pull/34079#pullrequestreview-6550566866"
+   }
+  ],
   "live": {
    "checks": {
     "fail": 0,
@@ -1580,10 +1644,10 @@
    "ci_waiting": 0,
    "draft": false,
    "ended": null,
-   "first_response": null,
-   "last_response": null,
+   "first_response": "2026-12-29",
+   "last_response": "2026-12-29",
    "opened": "2026-11-30",
-   "stage": "review"
+   "stage": "approved_pending"
   },
   "merge": null,
   "url": "https://github.com/openssl/openssl/pull/34079"
@@ -1709,13 +1773,13 @@
     "pass": 0,
     "pending": 0
    },
-   "ci_waiting": 2,
+   "ci_waiting": 0,
    "draft": false,
-   "ended": null,
+   "ended": "2026-12-29",
    "first_response": null,
    "last_response": null,
    "opened": "2026-12-28",
-   "stage": "ci_approval"
+   "stage": "closed"
   },
   "merge": null,
   "url": "https://github.com/randombit/botan/pull/6294"
