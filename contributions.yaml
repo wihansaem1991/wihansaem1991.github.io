@@ -2133,6 +2133,108 @@ entries:
 
   - project: OpenVPN
     repo: OpenVPN/openvpn
+    pr: 2504
+    gerrit: https://gerrit.openvpn.net/c/openvpn/+/2504
+    title:
+      en: "options: constrain the backoff a server pushes in AUTH_FAILED,TEMP"
+      ko: "options: 서버가 AUTH_FAILED,TEMP로 보내는 backoff를 범위 안으로 묶기"
+    type: hardening
+    cve: null
+    cvss: null
+    status: open
+    submitted: 2026-12-30
+    defect:
+      en: >-
+        The backoff in `AUTH_FAILED,TEMP[backoff N]` comes from the server and was read with
+        `sscanf(token, "backoff %d", ...)`. That call returns 1 for values the conversion cannot
+        hold: glibc wraps them modulo 2^32 and still reports success, so the `!= 1` guard never
+        fires. "4294967296" was stored as 0 and "2147483648" as INT_MIN; a negative value then
+        loses to the computed delay in the `max_int()` in init.c, so the server cannot hold the
+        client back for the time it asked for.
+      ko: >-
+        `AUTH_FAILED,TEMP[backoff N]`의 값은 서버가 보냅니다. `sscanf(token, "backoff %d", ...)`로
+        읽었는데, 이 호출은 형에 안 들어가는 값에도 1(성공)을 돌려줍니다. glibc가 2^32로 감은 값을 넣고
+        성공이라고 하니 `!= 1` 검사가 절대 걸리지 않습니다. "4294967296"은 0으로, "2147483648"은
+        INT_MIN으로 저장됐고, 음수는 init.c의 `max_int()`에서 계산된 지연에 져서 서버가 요구한 대기를
+        적용하지 못합니다.
+    background:
+      en: >-
+        Input validation on values that cross a trust boundary: the same kind of missing range check
+        became CVE-2026-88964 (integer underflow via crafted domain search options) and
+        CVE-2026-84732 (timeout integer overflow) in OpenVPN during 2026.
+      ko: >-
+        신뢰 경계를 넘어오는 값의 입력 검증입니다. 같은 종류의 범위 검사 누락이 2026년 OpenVPN에서
+        CVE-2026-88964(서버가 푸시한 옵션의 정수 underflow)와 CVE-2026-84732(타임아웃 정수 넘침)로
+        두 번 CVE가 됐습니다.
+    found_by:
+      en: >-
+        A full sweep of the 50 string-to-number conversions in src/, picking the ones that take a
+        value from across a trust boundary without a complete check, then running the parser from
+        this file on the boundary values.
+      ko: >-
+        `src/`의 문자열→숫자 변환 50곳을 전수로 훑어 신뢰 경계 밖에서 오는데 검사가 불완전한 자리를
+        가린 뒤, 이 파일의 파서에 경계값을 넣어 저장값을 관측했습니다.
+    fix:
+      en: >-
+        Use `atoi_constrained()`, which is already in this file and already used for other pushed
+        values, with the range 0 to INT_MAX. The regression test drives seven boundary strings plus
+        0 and INT_MAX; reverting the one-line change makes it fail.
+      ko: >-
+        같은 파일에 이미 있고 다른 푸시 값에도 쓰이는 `atoi_constrained()`를 0~INT_MAX 범위로 씁니다.
+        회귀 시험은 경계 문자열 일곱 개와 정상값 0·INT_MAX를 확인하고, 한 줄 수정을 되돌리면 실패합니다.
+
+  - project: OpenVPN
+    repo: OpenVPN/openvpn
+    pr: 2505
+    gerrit: https://gerrit.openvpn.net/c/openvpn/+/2505
+    title:
+      en: "options: constrain a pushed route metric to a non-negative integer"
+      ko: "options: 푸시된 경로 metric을 음수 아닌 정수로 묶기"
+    type: hardening
+    cve: null
+    cvss: null
+    status: open
+    submitted: 2026-12-30
+    defect:
+      en: >-
+        A route metric arrives from the server through `route` and `route-ipv6` in a push reply.
+        `init_route()` and `init_route_ipv6()` read it with `atoi()`, which reports no error for a
+        string that does not fit an int, and the `< 0` check that follows catches only the half that
+        land on a negative number. A pushed metric of "4294967296" was stored as 0 and the route was
+        installed with a metric the server never asked for.
+      ko: >-
+        경로 metric은 서버가 push reply의 `route`·`route-ipv6`로 보냅니다. `init_route()`와
+        `init_route_ipv6()`가 `atoi()`로 읽는데, 이 함수는 int에 안 들어가는 문자열에도 오류를 내지 않고,
+        뒤따르는 `< 0` 검사는 음수로 떨어진 절반만 잡습니다. 푸시된 "4294967296"은 0으로 저장돼
+        서버가 요구한 적 없는 metric으로 경로가 들어갔습니다.
+    background:
+      en: >-
+        Input validation on values that cross a trust boundary, the same class that became
+        CVE-2026-88964 and CVE-2026-84732 in OpenVPN during 2026.
+      ko: >-
+        신뢰 경계를 넘어오는 값의 입력 검증으로, 2026년 OpenVPN에서 CVE-2026-88964·CVE-2026-84732가 된
+        것과 같은 종류입니다.
+    found_by:
+      en: >-
+        A server and a client of this tree talking over loopback with `--dev null` and
+        `--route-noexec`, with the stored metric printed from `init_route()`, three runs of each
+        case for both address families.
+      ko: >-
+        같은 나무에서 빌드한 서버와 클라이언트를 `--dev null`·`--route-noexec`로 루프백에 띄우고,
+        `init_route()`에서 저장값을 찍어 두 주소군의 각 경우를 세 번씩 돌렸습니다.
+    fix:
+      en: >-
+        Check the string with `valid_integer()` before `atoi()`, and say what is actually required
+        ("must be >= 0" does not describe "4294967296"). After the change the same 24 runs turn down
+        2147483648 and 4294967296 in all three iterations of both families, accept 42 and
+        2147483647, and the tunnel still comes up in all of them.
+      ko: >-
+        `atoi()` 앞에서 `valid_integer()`로 문자열을 보고, 요구 조건을 실제대로 적습니다("must be >= 0"은
+        "4294967296"을 설명하지 못합니다). 고친 뒤 같은 24회에서 두 주소군 모두 2147483648·4294967296을
+        세 번 다 거부하고 42·2147483647은 받아들이며, 연결은 24회 모두 완료됩니다.
+
+  - project: OpenVPN
+    repo: OpenVPN/openvpn
     pr: 2075
     gerrit: https://gerrit.openvpn.net/c/openvpn/+/2075
     title:
