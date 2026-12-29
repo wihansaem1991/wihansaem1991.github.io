@@ -4531,3 +4531,21 @@ vulnerabilities:
     status: triage
     cve: null
     cvss: null
+  - label: VR-42
+    public: false
+    submitted: 2026-12-29
+    channel:
+      en: Vendor security response (MSRC)
+      ko: 제조사 보안 대응팀(MSRC)
+    status: triage
+    cve: null
+    cvss: null
+  - label: VR-43
+    public: false
+    submitted: 2026-12-29
+    channel:
+      en: Vendor bug tracker, security-sensitive
+      ko: 제조사 버그 추적기, 보안 비공개
+    status: closed
+    cve: null
+    cvss: null
