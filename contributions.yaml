@@ -3729,6 +3729,91 @@ entries:
       ko: HttpPeer가 넣는 자리와 같은 차례에 sni를 해시에 넣습니다. 그 줄을 지우면 회귀 시험이 깨집니다. 보고서에는 **현재 코드에서 이
         경로가 자동으로 밟히지는 않는다**는 사실도 그대로 적었습니다(TcpHealthCheck가 스트림을 풀에 돌려주지 않습니다).
 
+  - project: GnuTLS
+    repo: gnutls/gnutls
+    pr: 2237
+    gitlab: https://gitlab.com/gnutls/gnutls/-/merge_requests/2237
+    title:
+      en: 'tests: cover the rejected public keys of key_decode.c'
+      ko: 'tests: key_decode.c가 거절하는 공개키를 시험이 밟게 하기'
+    type: test
+    cve: null
+    cvss: null
+    status: open
+    submitted: '2026-12-28'
+    decided: null
+    defect:
+      en: Five argument checks in the X.509 public key decoder are reached by the test suite but
+        their rejecting branch had never been taken. Their conditions were evaluated 17 to 334 times
+        each and rejected zero times, so nothing in the suite would notice if a check stopped working.
+      ko: X.509 공개키 해독기의 인자 검사 다섯 개는 시험이 지나가기는 하지만 **거절하는 쪽 가지를 한 번도 밟지 않았습니다.** 조건은 각각 17~334회
+        평가됐고 거절은 0회여서, 그 검사가 고장 나도 시험이 알아채지 못합니다.
+    background:
+      en: For a rejection written as `if (bad) return GNUTLS_E_...;` the line counter records how
+        often the condition was evaluated, not how often it rejected. Only per-branch coverage separates
+        the two, which is why line coverage hides this class of gap. The same measurement found
+        the untested argument checks of liboqs and c-kzg-4844.
+      ko: '`if (bad) return GNUTLS_E_...;` 꼴의 거절은 줄 계수기가 **조건을 몇 번 따졌는지**만 세고 몇 번 거절했는지는 세지 않습니다.
+        둘을 가르는 것은 가지별 커버리지뿐이라 줄 커버리지로는 이 구멍이 보이지 않습니다. liboqs·c-kzg-4844의 안 밟힌 인자 검사도 같은 재기로 찾았습니다.'
+    found_by:
+      en: Built GnuTLS with clang source-based coverage, ran the 485-test suite, merged 2,488 raw
+        profiles and exported per-branch coverage, then listed every rejecting `if` whose true branch
+        had a zero count. Five in lib/x509/key_decode.c at 6542d6fc9.
+      ko: clang 소스 기반 커버리지로 GnuTLS를 빌드해 시험 485개를 돌리고 원시 프로파일 2,488개를 합쳐 **가지별** 커버리지를 뽑은 뒤, 거절하는
+        `if` 가운데 참 가지 횟수가 0인 것을 모두 골랐습니다. `lib/x509/key_decode.c`(6542d6fc9)에서 다섯 개였습니다.
+    fix:
+      en: Test cases that drive each of the five, in tests/pubkey-import-export.c. No library code
+        is changed. RFC 8410 key sizes one byte short and one byte long, a damaged GOST inner OCTET
+        STRING tag and length, and an RSA-OAEP hash too large for the modulus; the exact error code
+        is compared, not just the sign.
+      ko: 다섯 개를 각각 밟는 시험을 `tests/pubkey-import-export.c`에 넣습니다. **라이브러리 코드는 건드리지 않습니다.** RFC 8410
+        키 길이를 1바이트 모자라게·넘치게, GOST 안쪽 OCTET STRING의 태그와 길이를 망가뜨리고, RSA-OAEP 해시를 모듈러스보다 크게 넣습니다. 오류
+        부호가 아니라 **정확한 오류 코드**를 견줍니다.
+  - project: GnuTLS
+    repo: gnutls/gnutls
+    pr: 2238
+    gitlab: https://gitlab.com/gnutls/gnutls/-/merge_requests/2238
+    title:
+      en: 'x509: reject serial numbers with a redundant leading zero'
+      ko: 'x509: 군더더기 선행 0이 붙은 일련번호 거절하기'
+    type: bugfix
+    cve: null
+    cvss: null
+    status: open
+    submitted: '2026-12-29'
+    decided: null
+    defect:
+      en: has_valid_serial() rejects a serial number longer than 20 octets, negative or zero, but
+        not one that is not minimally encoded, although RFC 5280 section 4.1 requires DER and X.690
+        section 8.3.2 forbids a redundant leading octet. libtasn1 does not reject the padding either,
+        so gnutls_x509_crt_get_serial() hands the extra octets to the caller.
+      ko: '`has_valid_serial()`은 20바이트를 넘거나 음수이거나 0인 일련번호는 거절하지만 **최소 부호화가 아닌 것은 거절하지 않습니다.** RFC
+        5280 4.1은 DER를 요구하고 X.690 8.3.2는 군더더기 선행 바이트를 금합니다. libtasn1도 그 덧살을 거르지 않아 `gnutls_x509_crt_get_serial()`이
+        호출자에게 그대로 넘깁니다.'
+    background:
+      en: An application that compares serial numbers as byte strings - CRL and OCSP lookups, pinning,
+        duplicate detection in a CA - sees one number as several. OpenSSL 3.5.9 rejects such a certificate
+        (c2i_ibuf, "illegal padding"); Mbed TLS 4.3.0 accepts it.
+      ko: 일련번호를 **바이트열로 견주는** 프로그램(CRL·OCSP 조회, 고정, CA의 중복 검출)에게는 한 번호가 여러 개로 보입니다. OpenSSL 3.5.9는
+        그런 인증서를 거절하고(`c2i_ibuf`, "illegal padding"), Mbed TLS 4.3.0은 받아들입니다.
+    found_by:
+      en: Parsed the public OSS-Fuzz corpora of gnutls_x509_parser_fuzzer and mbedtls_fuzz_x509crt
+        (12,195 distinct inputs) with GnuTLS 3.8.11, Mbed TLS 4.3.0 and OpenSSL 3.5.9. 3,753 inputs
+        were accepted by some and rejected by others; one group reduced to a certificate differing
+        from a valid one only in the serial number.
+      ko: '`gnutls_x509_parser_fuzzer`와 `mbedtls_fuzz_x509crt`의 공개 OSS-Fuzz 코퍼스 12,195개를 GnuTLS
+        3.8.11·Mbed TLS 4.3.0·OpenSSL 3.5.9에 넣어 **판정이 갈리는 3,753개**를 골랐고, 그중 한 무리를 유효한 인증서와 일련번호만
+        다른 인증서로 줄였습니다.'
+    fix:
+      en: One condition in has_valid_serial() - serial_size > 1 && serial[0] == 0 && !(serial[1]
+        & 0x80) - so a necessary leading 00 (before 80 or ff) stays valid, plus a NEWS entry and
+        tests/x509-serial-minimal.c over 13 serial numbers. The check lives inside the existing
+        STRICT_X509 block, so a default build is unchanged; whether to enforce it everywhere is
+        left to the maintainers.
+      ko: '`has_valid_serial()`에 조건 하나(`serial_size > 1 && serial[0] == 0 && !(serial[1] & 0x80)`)를
+        더해, **꼭 필요한 선행 `00`**(`80`·`ff` 앞)은 그대로 통과시킵니다. NEWS 한 줄과 일련번호 13가지를 도는 `tests/x509-serial-minimal.c`도
+        함께 넣습니다. 검사는 이미 있는 `STRICT_X509` 블록 안에 두어 기본 빌드는 그대로이고, 모든 빌드에 적용할지는 메인테이너 판단으로 남겼습니다.'
+
 repos:
   - project: OpenSSL
     repo: openssl/openssl

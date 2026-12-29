@@ -174,6 +174,25 @@
   "merge": null,
   "url": "https://github.com/Mbed-TLS/mbedtls/pull/11165"
  },
+ "Mbed-TLS/mbedtls#11166": {
+  "approvals": [],
+  "live": {
+   "checks": {
+    "fail": 0,
+    "pass": 2,
+    "pending": 0
+   },
+   "ci_waiting": 0,
+   "draft": false,
+   "ended": null,
+   "first_response": null,
+   "last_response": null,
+   "opened": "2026-12-29",
+   "stage": "review"
+  },
+  "merge": null,
+  "url": "https://github.com/Mbed-TLS/mbedtls/pull/11166"
+ },
  "OpenSC/OpenSC#3917": {
   "approvals": [
    {
@@ -677,6 +696,25 @@
   "merge": null,
   "url": "https://github.com/arkworks-rs/algebra/pull/1209"
  },
+ "cloudflare/pingora#1257": {
+  "approvals": [],
+  "live": {
+   "checks": {
+    "fail": 0,
+    "pass": 4,
+    "pending": 0
+   },
+   "ci_waiting": 0,
+   "draft": false,
+   "ended": null,
+   "first_response": "2026-12-29",
+   "last_response": "2026-12-29",
+   "opened": "2026-12-29",
+   "stage": "review"
+  },
+  "merge": null,
+  "url": "https://github.com/cloudflare/pingora/pull/1257"
+ },
  "cloudflare/quiche#3024": {
   "approvals": [],
   "live": {
@@ -714,6 +752,44 @@
   },
   "merge": null,
   "url": "https://github.com/ethereum/c-kzg-4844/pull/692"
+ },
+ "gnutls/gnutls#2237": {
+  "approvals": [],
+  "live": {
+   "checks": {
+    "fail": 2,
+    "pass": 0,
+    "pending": 0
+   },
+   "ci_waiting": 0,
+   "draft": false,
+   "ended": null,
+   "first_response": null,
+   "last_response": null,
+   "opened": "2026-12-28",
+   "stage": "review"
+  },
+  "merge": null,
+  "url": "https://gitlab.com/gnutls/gnutls/-/merge_requests/2237"
+ },
+ "gnutls/gnutls#2238": {
+  "approvals": [],
+  "live": {
+   "checks": {
+    "fail": 2,
+    "pass": 0,
+    "pending": 0
+   },
+   "ci_waiting": 0,
+   "draft": false,
+   "ended": null,
+   "first_response": null,
+   "last_response": null,
+   "opened": "2026-12-29",
+   "stage": "review"
+  },
+  "merge": null,
+  "url": "https://gitlab.com/gnutls/gnutls/-/merge_requests/2238"
  },
  "latchset/kryoptic#566": {
   "approvals": [],

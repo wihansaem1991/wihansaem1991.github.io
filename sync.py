@@ -11,6 +11,9 @@ For every pull request entry:
 Entries with a `gerrit:` link are changes on a Gerrit server instead of GitHub pull requests; they
 are read from that server's public REST API (Code-Review +2 is approved, +1 approved and awaiting
 another review, a negative vote asks for changes).
+Entries with a `gitlab:` link are merge requests on a GitLab server, read from its public REST
+API. GitLab refuses the comments endpoint without a session, so reply dates stay empty there,
+and an approval carries no date of its own: the merge request's last change is used instead.
 Pull requests by the owner that are approved or merged but have no entry yet are listed, since
 their briefings have to be written by hand.
 
@@ -24,6 +27,7 @@ import os
 import re
 import subprocess
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -119,6 +123,85 @@ def gerrit_live(e):
         "first_response": replies[0][:10] if replies else None,
         "last_response": replies[-1][:10] if replies else None,
         "checks": {"pass": 0, "fail": 0, "pending": 0},
+        "ci_waiting": 0,
+    }
+
+
+_GITLAB = {}
+
+
+def _gitlab_get(link, suffix=""):
+    """GET on the merge request behind a `gitlab:` link
+    (https://host/group/project/-/merge_requests/123), through the public REST API."""
+    u = urllib.parse.urlsplit(link)
+    path, _, iid = u.path.strip("/").partition("/-/merge_requests/")
+    url = (f"{u.scheme}://{u.netloc}/api/v4/projects/{urllib.parse.quote(path, safe='')}"
+           f"/merge_requests/{int(iid)}{suffix}")
+    with urllib.request.urlopen(url, timeout=30) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def gitlab(e):
+    for suffix in ("", "/approvals", "/pipelines"):
+        key = (e["gitlab"], suffix)
+        if key not in _GITLAB:
+            try:
+                _GITLAB[key] = _gitlab_get(e["gitlab"], suffix)
+            except urllib.error.HTTPError:
+                # comments need a session; approvals and the merge request itself do not
+                _GITLAB[key] = {} if suffix != "/pipelines" else []
+    return tuple(_GITLAB[(e["gitlab"], s)] for s in ("", "/approvals", "/pipelines"))
+
+
+def gitlab_state(e):
+    mr, approvals, _ = gitlab(e)
+    if mr.get("state") == "merged":
+        return "merged", (mr.get("merged_at") or mr["updated_at"])[:10], mr["title"]
+    if mr.get("state") == "opened" and approvals.get("approved"):
+        # GitLab does not report when an approval was cast, so the last change to the merge
+        # request is the closest date we can read without a session
+        return "approved", mr["updated_at"][:10], mr["title"]
+    return ("closed" if mr.get("state") == "closed" else "open"), None, mr["title"]
+
+
+def gitlab_evidence(e):
+    mr, approvals, _ = gitlab(e)
+    who = [{"by": a["user"]["username"], "url": e["gitlab"], "date": mr["updated_at"][:10]}
+           for a in approvals.get("approved_by") or []]
+    merge = None
+    if mr.get("merge_commit_sha"):
+        base = e["gitlab"].split("/-/merge_requests/")[0]
+        merge = {"sha": mr["merge_commit_sha"], "url": f"{base}/-/commit/{mr['merge_commit_sha']}"}
+    return {"url": e["gitlab"], "approvals": who, "merge": merge}
+
+
+def gitlab_live(e):
+    mr, approvals, pipelines = gitlab(e)
+    counts = {"pass": 0, "fail": 0, "pending": 0}
+    head = pipelines[0]["sha"] if pipelines else None
+    for p in pipelines:
+        if p.get("sha") != head:
+            continue
+        s = p.get("status")
+        counts["pass" if s == "success" else "fail" if s in ("failed", "canceled") else "pending"] += 1
+    if mr.get("state") == "merged":
+        stage = "merged"
+    elif mr.get("state") == "closed":
+        stage = "closed"
+    elif approvals.get("approved"):
+        stage = "approved"
+    else:
+        stage = "review"
+    end = mr.get("merged_at") or (mr["updated_at"] if stage == "closed" else None)
+    return {
+        "stage": stage,
+        "draft": bool(mr.get("draft")),
+        "opened": mr["created_at"][:10],
+        "ended": end[:10] if end else None,
+        # GitLab refuses the notes endpoint without a session, so reply dates stay unknown
+        "first_response": None,
+        "last_response": None,
+        "checks": counts,
         "ci_waiting": 0,
     }
 
@@ -249,7 +332,12 @@ def main():
         head, items, tail = split
         for i, block in enumerate(items):
             e = parse(block)
-            status, date, _ = gerrit_state(e) if e.get("gerrit") else pr_state(e["repo"], e["pr"])
+            if e.get("gerrit"):
+                status, date, _ = gerrit_state(e)
+            elif e.get("gitlab"):
+                status, date, _ = gitlab_state(e)
+            else:
+                status, date, _ = pr_state(e["repo"], e["pr"])
             if status in ("merged", "approved") and (status != e.get("status") or date != str(e.get("decided"))):
                 items[i] = set_field(set_field(block, "status", status), "decided", date)
                 changed.append(f'{e["repo"]}#{e["pr"]}: {e.get("status")} {e.get("decided")} -> {status} {date}')
@@ -292,6 +380,8 @@ def main():
         key = f"{e['repo']}#{e['pr']}"
         if e.get("gerrit"):
             links[key] = {**gerrit_evidence(e), "live": gerrit_live(e)}
+        elif e.get("gitlab"):
+            links[key] = {**gitlab_evidence(e), "live": gitlab_live(e)}
         else:
             links[key] = {**evidence(e["repo"], e["pr"]), "live": live(e["repo"], e["pr"], owner)}
     old_links = json.load(open(EVIDENCE, encoding="utf-8")) if os.path.exists(EVIDENCE) else None
