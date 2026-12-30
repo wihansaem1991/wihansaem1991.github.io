@@ -2131,6 +2131,74 @@ entries:
         소프트웨어 암호화 경로에 CKM_RSA_PKCS_OAEP를 받고 OAEP 기법에 CKF_ENCRYPT를 켰습니다. pico-hsm
         에뮬레이터에서 공개키 OAEP 암호문이 카드에서 SHA-256/384로 복호되고, 틀린 레이블은 거부됩니다.
 
+  - project: GnuTLS
+    repo: gnutls/gnutls
+    pr: 2240
+    gitlab: https://gitlab.com/gnutls/gnutls/-/merge_requests/2240
+    title:
+      en: "x509: check the parameters of an imported private key"
+      ko: "x509: 읽어들인 개인키의 매개변수를 검사하기"
+    type: hardening
+    cve: null
+    cvss: null
+    status: open
+    submitted: 2026-12-30
+    decided: null
+    defect:
+      en: >-
+        `gnutls_x509_privkey_import()` reads an ECPrivateKey and returns success without looking at
+        what it read: `_gnutls_privkey_decode_ecc_key()` takes the curve, splits `publicKey` into X
+        and Y, reads `privateKey` as an integer and returns 0, and nothing further down the import
+        path checks any of it. A key whose public point is not on the curve is accepted, and
+        `gnutls_x509_privkey_export_ecc_raw()` hands that point back as the key's public key. Mbed
+        TLS and OpenSSL both turn such a file down while parsing it. Separately,
+        `gnutls_x509_privkey_import_pkcs8()` returned success for an input whose outer SEQUENCE
+        carries no contents — `30 00` being the shortest — leaving the caller with an unusable key
+        object and a return value that says the import worked.
+      ko: >-
+        `gnutls_x509_privkey_import()`는 ECPrivateKey를 읽고 무엇을 읽었는지 보지 않은 채 성공을
+        돌려줍니다. `_gnutls_privkey_decode_ecc_key()`가 곡선을 받고 `publicKey`를 X·Y로 쪼개고
+        `privateKey`를 정수로 읽은 뒤 0을 돌려주는데, 읽기 경로 어디에서도 그것을 검사하지 않습니다.
+        공개 점이 곡선 위에 없는 키도 받아들이고, `gnutls_x509_privkey_export_ecc_raw()`가 그 점을
+        그 키의 공개키로 돌려줍니다. Mbed TLS와 OpenSSL은 둘 다 해석 단계에서 거부합니다. 또
+        `gnutls_x509_privkey_import_pkcs8()`은 바깥 SEQUENCE에 내용이 없는 입력(가장 짧은 것이
+        `30 00`)에 성공을 돌려줘, 호출자가 쓸 수 없는 키 객체와 「읽기 성공」이라는 반환값을 함께 받습니다.
+    background:
+      en: >-
+        Point validation and pairwise consistency on key import (NIST SP 800-56A §5.6.2, FIPS 140-3
+        / KCMVP): a point has to be shown to lie on the curve, and a key pair has to be shown to
+        belong together, before the key is used.
+      ko: >-
+        키를 읽을 때 하는 점 유효성·쌍 일치 검증(NIST SP 800-56A §5.6.2, FIPS 140-3·KCMVP): 점이
+        곡선 위에 있는지와 키 쌍이 서로 맞는지를 쓰기 전에 보여야 합니다.
+    found_by:
+      en: >-
+        A differential run of 7,130 OSS-Fuzz corpus files through GnuTLS 3.8.11, Mbed TLS 4.3.0 and
+        OpenSSL 3.5.9, where GnuTLS accepted 46 of them against 13 and 788; the SEC1 variants were
+        then built from one known scalar to find out why.
+      ko: >-
+        OSS-Fuzz 코퍼스 7,130개를 GnuTLS 3.8.11·Mbed TLS 4.3.0·OpenSSL 3.5.9의 키 해석 함수에 넣어
+        견줬습니다. GnuTLS가 46개를 받아들였고 나머지 둘은 13개와 788개였습니다. 그 까닭을 가리려고
+        알려진 스칼라 하나에서 SEC1 변형을 만들었습니다.
+    fix:
+      en: >-
+        The check already exists in the tree: `_gnutls_pk_verify_priv_params()` puts the point on
+        the curve and compares it with the one the scalar derives, and `gnutls_x509_privkey_generate2()`
+        calls it after making a key. Call it on import too, once the curve, the point and the scalar
+        have been read, and stop two places further down from replacing its verdict with a generic
+        DER error. Measured on four variants: the baseline still imports, an off-curve point gives
+        `GNUTLS_E_PK_INVALID_PUBKEY`, another key's point gives `GNUTLS_E_ILLEGAL_PARAMETER` and a
+        zero scalar gives `GNUTLS_E_PK_INVALID_PRIVKEY` — all four were accepted before. 435 tests
+        pass with 0 failures; reverting the two library files makes the new cases fail.
+      ko: >-
+        검사는 이미 저장소에 있습니다. `_gnutls_pk_verify_priv_params()`가 점을 곡선 위에 올려 보고
+        스칼라가 유도한 점과 견주며, `gnutls_x509_privkey_generate2()`는 키를 만든 뒤 그것을 부릅니다.
+        읽을 때도 곡선·점·스칼라를 다 읽은 자리에서 그것을 부르고, 그 판정을 일반 DER 오류로 덮던 두
+        자리를 막았습니다. 변형 넷에서 잰 결과 — 기준은 그대로 수락, 곡선 밖 점은
+        `GNUTLS_E_PK_INVALID_PUBKEY`, 다른 키의 점은 `GNUTLS_E_ILLEGAL_PARAMETER`, 0 스칼라는
+        `GNUTLS_E_PK_INVALID_PRIVKEY`입니다. 넷 다 전에는 수락됐습니다. 시험 435개가 실패 0으로
+        통과하고, 라이브러리 두 파일을 되돌리면 새 시험이 깨집니다.
+
   - project: Mozilla NSS
     repo: nss-dev/nss
     pr: D356239
