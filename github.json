@@ -1941,8 +1941,8 @@
   "live": {
    "checks": {
     "fail": 1,
-    "pass": 0,
-    "pending": 1
+    "pass": 1,
+    "pending": 0
    },
    "ci_waiting": 8,
    "draft": false,
