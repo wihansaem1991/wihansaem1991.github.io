@@ -3782,6 +3782,60 @@ entries:
 
   - project: strongSwan
     repo: strongswan/strongswan
+    pr: 3261
+    title:
+      en: 'libstrongswan: Fix numeric parser range checks'
+      ko: 'libstrongswan: 숫자 해석기 세 곳의 범위 검사 고치기'
+    type: correctness
+    cve: null
+    cvss: null
+    status: open
+    submitted: 2026-12-30
+    decided: null
+    defect:
+      en: >-
+        Three public parsers accepted input they should reject.
+        `identification_create_from_string()` used `atoi()` for CIDR suffixes, so
+        `192.168.1.1/junk`, `.../` and `.../4294967296` all became `0.0.0.0/0` and
+        `.../24junk` became `192.168.1.0/24`. `mark_from_string()` and
+        `if_id_from_string()` narrowed `strtoul()` results straight to `uint32_t`,
+        so `4294967296` succeeded as 0 and `-1` as `UINT32_MAX`.
+      ko: >-
+        공개 해석기 셋이 거부해야 할 입력을 받았습니다. `identification_create_from_string()`은 CIDR
+        접미사를 `atoi()`로 읽어 `192.168.1.1/junk`·`.../`·`.../4294967296`이 모두 `0.0.0.0/0`이 되고
+        `.../24junk`는 `192.168.1.0/24`가 됐습니다. `mark_from_string()`·`if_id_from_string()`은
+        `strtoul()` 결과를 `uint32_t`로 바로 좁혀 `4294967296`이 0으로, `-1`이 `UINT32_MAX`로 성공했습니다.
+    background:
+      en: >-
+        Input validation at API boundaries: a parser that silently drops trailing text or wraps a
+        value past the type's range turns a malformed configuration into a different, valid-looking
+        one. The library already had the right helper, `uint32_from_string()`.
+      ko: >-
+        API 경계의 입력 검증 지식을 썼습니다. 뒤따르는 글자를 조용히 버리거나 자료형 범위를 넘겨 감는 해석기는
+        잘못된 설정을 「멀쩡해 보이는 다른 설정」으로 바꿔 놓습니다. 올바른 도우미 `uint32_from_string()`이
+        라이브러리에 이미 있었습니다.
+    found_by:
+      en: >-
+        A runner against the three public APIs with 45 boundary inputs, three runs per state. The
+        decisive step was asserting the returned boolean: the existing tests compared only output
+        fields, so a rejection that wrongly succeeded passed whenever those fields happened to match.
+      ko: >-
+        공개 API 셋에 경계 입력 45개를 넣어 상태마다 3회씩 돌려 찾았습니다. 결정적이었던 것은 반환된
+        불리언을 단언한 것입니다 — 기존 시험은 출력 칸만 견주어서, 거부돼야 할 입력이 잘못 성공해도 그 칸이
+        우연히 맞으면 통과했습니다.
+    fix:
+      en: >-
+        Reuse `uint32_from_string()` in all three parsers, keeping the established FQDN/KEY_ID
+        fallback for invalid identities and the intentionally accepted empty mark forms. Seventeen
+        distinct inputs change. Reverting only the implementation makes 14 new assertions fail
+        (33/35 suites); restoring it returns to 35/35 with identical runner output.
+      ko: >-
+        세 해석기에서 `uint32_from_string()`을 재사용하되, 잘못된 신원에 대한 기존 FQDN/KEY_ID 되돌림과
+        일부러 받아 주던 빈 mark 꼴은 그대로 둡니다. 입력 17개의 결과가 바뀝니다. 구현만 되돌리면 새 단언
+        14개가 깨지고(35개 묶음 중 33개 통과), 복원하면 35/35로 돌아오며 실행기 출력도 같아집니다.
+
+  - project: strongSwan
+    repo: strongswan/strongswan
     pr: 3258
     title:
       en: 'ml: Test the rejected side of the ML-DSA argument checks'
