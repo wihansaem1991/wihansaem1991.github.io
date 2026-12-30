@@ -1936,6 +1936,25 @@
   "merge": null,
   "url": "https://github.com/strongswan/strongswan/pull/3258"
  },
+ "strongswan/strongswan#3261": {
+  "approvals": [],
+  "live": {
+   "checks": {
+    "fail": 1,
+    "pass": 0,
+    "pending": 1
+   },
+   "ci_waiting": 8,
+   "draft": false,
+   "ended": null,
+   "first_response": null,
+   "last_response": null,
+   "opened": "2026-12-30",
+   "stage": "ci_approval"
+  },
+  "merge": null,
+  "url": "https://github.com/strongswan/strongswan/pull/3261"
+ },
  "tpm2-software/tpm2-tss#3198": {
   "approvals": [
    {
