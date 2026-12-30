@@ -1693,6 +1693,60 @@ entries:
 
   - project: TF-PSA-Crypto
     repo: Mbed-TLS/TF-PSA-Crypto
+    pr: 1055
+    title:
+      en: Reject an SEC1 private key whose publicKey does not match the private one
+      ko: 개인키와 어긋나는 SEC1 publicKey 거부
+    type: correctness
+    cve: null
+    cvss: null
+    status: open
+    submitted: 2026-12-30
+    decided: null
+    defect:
+      en: >-
+        RFC 5915 defines the optional `publicKey` field of an `ECPrivateKey` as the public key
+        associated with the private key. The parser derived that value when the field was absent,
+        but when it was present it only checked that the point lay on the curve and then kept it.
+        A key holding the private scalar of one key and the on-curve public point of another was
+        accepted, and `mbedtls_pk_write_pubkey_der()` then returned the other key's public key.
+      ko: >-
+        RFC 5915는 `ECPrivateKey`의 선택 항목 `publicKey`를 「그 개인키에 대응하는 공개키」로 정의합니다.
+        해석기는 이 항목이 없으면 개인키에서 공개키를 유도하면서, 있으면 점이 곡선 위에 있는지만 보고 그대로
+        받아들였습니다. 그래서 한 키의 개인 스칼라에 다른 키의 공개점을 담은 파일이 통과하고,
+        `mbedtls_pk_write_pubkey_der()`가 그 다른 키의 공개키를 돌려줬습니다.
+    background:
+      en: >-
+        Pairwise consistency: SP 800-56A and the module validation schemes require that a key pair
+        be checked for agreement (d·G = Q) before use, and the library already exposes
+        `mbedtls_pk_set_pubkey_from_prv()` to derive Q from d.
+      ko: >-
+        쌍 일치 검증 지식을 썼습니다. SP 800-56A와 암호모듈 검증 체계는 키 쌍을 쓰기 전에 d·G = Q로
+        서로 맞는지 확인하도록 요구하고, 이 라이브러리에는 d에서 Q를 유도하는
+        `mbedtls_pk_set_pubkey_from_prv()`가 이미 있습니다.
+    found_by:
+      en: >-
+        Boundary inputs for the SEC1 parser. Of eleven hand-built `ECPrivateKey` variants, the one
+        carrying another key's on-curve public point was accepted in three runs, while the one
+        carrying an off-curve point was rejected, which located the missing check precisely.
+      ko: >-
+        SEC1 해석기에 경계 입력을 넣어 찾았습니다. 손으로 만든 `ECPrivateKey` 변형 열하나 가운데
+        다른 키의 곡선 위 공개점을 담은 것이 세 번 모두 수락됐고 곡선 밖 점을 담은 것은 거부돼,
+        빠진 검사가 어디인지 정확히 짚혔습니다.
+    fix:
+      en: >-
+        Derive the public key from the private scalar and compare it with the encoded point,
+        returning `MBEDTLS_ERR_PK_KEY_INVALID_FORMAT` on a mismatch. Two regression cases share one
+        private scalar: the matching point is accepted, the other key's point is rejected. Reverting
+        only the implementation makes the mismatch case fail, which shows the test catches the defect.
+      ko: >-
+        개인 스칼라에서 공개키를 유도해 파일의 점과 견주고, 어긋나면
+        `MBEDTLS_ERR_PK_KEY_INVALID_FORMAT`을 돌려줍니다. 회귀 시험 두 사례는 같은 개인 스칼라를 쓰며
+        맞는 점은 수락하고 다른 키의 점은 거부합니다. 구현만 되돌리면 어긋나는 사례가 실패해,
+        시험이 결함을 실제로 잡는 것을 확인했습니다.
+
+  - project: TF-PSA-Crypto
+    repo: Mbed-TLS/TF-PSA-Crypto
     pr: 960
     title:
       en: Zeroize the temporary buffer in mbedtls_mpi_gcd_modinv_odd()

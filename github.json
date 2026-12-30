@@ -829,6 +829,25 @@
   "merge": null,
   "url": "https://gitlab.com/gnutls/gnutls/-/merge_requests/2238"
  },
+ "gnutls/gnutls#2240": {
+  "approvals": [],
+  "live": {
+   "checks": {
+    "fail": 0,
+    "pass": 1,
+    "pending": 0
+   },
+   "ci_waiting": 0,
+   "draft": false,
+   "ended": null,
+   "first_response": null,
+   "last_response": null,
+   "opened": "2026-12-29",
+   "stage": "review"
+  },
+  "merge": null,
+  "url": "https://gitlab.com/gnutls/gnutls/-/merge_requests/2240"
+ },
  "latchset/kryoptic#566": {
   "approvals": [],
   "live": {
