@@ -1316,6 +1316,25 @@
   },
   "url": "https://github.com/open-quantum-safe/oqs-provider/pull/861"
  },
+ "openssh/openssh-portable#789": {
+  "approvals": [],
+  "live": {
+   "checks": {
+    "fail": 0,
+    "pass": 0,
+    "pending": 0
+   },
+   "ci_waiting": 3,
+   "draft": false,
+   "ended": null,
+   "first_response": null,
+   "last_response": null,
+   "opened": "2026-12-31",
+   "stage": "ci_approval"
+  },
+  "merge": null,
+  "url": "https://github.com/openssh/openssh-portable/pull/789"
+ },
  "openssl-projects/pkcs11-provider#813": {
   "approvals": [
    {
