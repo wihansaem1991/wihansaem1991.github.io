@@ -2370,6 +2370,54 @@ entries:
         같은 파일에 이미 있고 다른 푸시 값에도 쓰이는 `atoi_constrained()`를 0~INT_MAX 범위로 씁니다.
         회귀 시험은 경계 문자열 일곱 개와 정상값 0·INT_MAX를 확인하고, 한 줄 수정을 되돌리면 실패합니다.
 
+  - project: OpenSSH
+    repo: openssh/openssh-portable
+    pr: 789
+    title:
+      en: "ssh-pkcs11: don't trust attribute lengths reported by the token"
+      ko: "ssh-pkcs11: 토큰이 알려 주는 속성 길이를 그대로 믿지 않기"
+    type: hardening
+    cve: null
+    cvss: null
+    status: open
+    submitted: 2026-12-31
+    defect:
+      en: >-
+        When loading public keys and certificates from a PKCS#11 token, `ssh-pkcs11.c` used the
+        attribute lengths the token reported without checks: `CK_UNAVAILABLE_INFORMATION` or a
+        huge length went straight to `xcalloc()` and ended the program, a length that grew between
+        the two `C_GetAttributeValue()` calls led to reads past the heap buffer, and the label
+        length was used to terminate a 256-byte stack buffer without a bounds check.
+      ko: >-
+        PKCS#11 토큰에서 공개키·인증서를 읽을 때 `ssh-pkcs11.c`가 토큰이 알려 주는 속성 길이를 검사 없이 썼습니다.
+        `CK_UNAVAILABLE_INFORMATION`이나 아주 큰 길이는 그대로 `xcalloc()`에 들어가 프로그램이 끝났고, 두
+        `C_GetAttributeValue()` 호출 사이에 길이가 늘면 힙 버퍼 밖을 읽었으며, 라벨 길이로 256바이트 스택 버퍼를
+        경계 검사 없이 끝맺었습니다.
+    background:
+      en: >-
+        The PKCS#11 two-call attribute protocol (size query, then fetch) and treating token or
+        middleware output as untrusted, from HSM and smart-card module work.
+      ko: >-
+        PKCS#11의 두 번 호출 속성 규약(크기 묻기 → 값 받기)과, HSM·스마트카드 모듈 작업에서 익힌 「토큰·미들웨어
+        출력은 믿지 않는다」는 원칙.
+    found_by:
+      en: >-
+        A mock PKCS#11 module that returns chosen lengths, run through `ssh-keygen -D` against
+        ASan and normal builds of master, 3 runs per case.
+      ko: >-
+        원하는 길이를 돌려주는 모의 PKCS#11 모듈을 만들어 master 의 ASan·일반 빌드에 `ssh-keygen -D`로
+        경우마다 3번씩 돌렸습니다.
+    fix:
+      en: >-
+        The four copies of the size/allocate/fetch sequence now share `pkcs11_get_attribs()`,
+        which rejects unavailable, empty or oversized lengths before allocating and values that
+        grew between the calls; an oversized label is treated as empty. One file, +90/−140;
+        the SoftHSMv2 regress tests pass.
+      ko: >-
+        네 벌이던 「크기 묻기→할당→값 받기」를 `pkcs11_get_attribs()` 하나로 합쳐, 할당 전에 알 수 없는·빈·지나치게
+        큰 길이를 거부하고 두 호출 사이에 늘어난 값도 거부하게 했습니다. 너무 긴 라벨은 빈 것으로 다룹니다. 한 파일
+        +90/−140, SoftHSMv2 회귀 시험 통과.
+
   - project: OpenVPN
     repo: OpenVPN/openvpn
     pr: 2517
@@ -4211,6 +4259,14 @@ entries:
         함께 넣습니다. 검사는 이미 있는 `STRICT_X509` 블록 안에 두어 기본 빌드는 그대로이고, 모든 빌드에 적용할지는 메인테이너 판단으로 남겼습니다.'
 
 repos:
+  - project: OpenSSH
+    repo: openssh/openssh-portable
+    about:
+      en: The SSH client and server used on most Unix systems (portable release)
+      ko: 대부분의 유닉스 시스템이 쓰는 SSH 클라이언트·서버(이식판)
+    focus:
+      en: The PKCS#11 provider code that loads keys from hardware tokens
+      ko: 하드웨어 토큰에서 키를 읽어 오는 PKCS#11 제공자 코드
   - project: Mozilla NSS
     repo: nss-dev/nss
     about:
