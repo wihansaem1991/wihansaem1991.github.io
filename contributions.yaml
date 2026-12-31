@@ -2372,6 +2372,59 @@ entries:
 
   - project: OpenVPN
     repo: OpenVPN/openvpn
+    pr: 2517
+    gerrit: https://gerrit.openvpn.net/c/openvpn/+/2517
+    title:
+      en: "ssl: limit the ciphertext queued for the TLS library"
+      ko: "ssl: TLS 라이브러리에 쌓이는 암호문에 상한 두기"
+    type: hardening
+    cve: null
+    cvss: null
+    status: open
+    submitted: 2026-12-31
+    defect:
+      en: >-
+        `key_state_write_ciphertext()` is documented to return 0 ("retry later") when the TLS
+        library cannot take more data, but neither the OpenSSL nor the mbed TLS backend ever did.
+        Every control packet went into the backend's memory buffer and left the 12-slot reliable
+        window, so while the server held an unprocessed plaintext buffer (for example during a
+        deferred `--auth-user-pass-verify`) a peer with the `--tls-crypt` key but no valid
+        credentials could make it hold memory in proportion to what it sent.
+      ko: >-
+        `key_state_write_ciphertext()`는 TLS 라이브러리가 더 받지 못하면 0(「나중에 다시」)을 돌려주도록
+        문서에 적혀 있지만, OpenSSL·mbed TLS 두 백엔드 모두 그렇게 하지 않았습니다. 제어 패킷은 전부 백엔드
+        메모리 버퍼로 들어가고 12칸 수신 창에서 빠져서, 서버가 처리하지 않은 평문을 들고 있는 동안(지연
+        `--auth-user-pass-verify` 등) `--tls-crypt` 키만 있고 자격 증명은 없는 상대가 보낸 만큼 서버
+        메모리를 붙잡아 둘 수 있었습니다.
+    background:
+      en: >-
+        Flow control between a reliability layer and a TLS engine fed through memory BIOs, and
+        resource limits before authentication.
+      ko: >-
+        메모리 BIO로 TLS 엔진에 데이터를 넣는 구조에서 신뢰 전송 계층과 TLS 사이의 흐름 제어, 인증 전 자원 상한.
+    found_by:
+      en: >-
+        A local server with `--verify-client-cert none`, `--tls-crypt` and a deferring auth script,
+        and a client that sent N control packets of 1200 bytes; server anonymous memory grew by
+        12,012 KiB at N=10,000 and by 280 KiB with the fix, 5 identical runs each.
+      ko: >-
+        `--verify-client-cert none`·`--tls-crypt`·지연 인증 스크립트로 띄운 로컬 서버에 클라이언트가
+        1200바이트 제어 패킷 N개를 보냈을 때, 서버 익명 메모리가 N=10,000에서 12,012KiB 늘었고 수정 뒤에는
+        280KiB였습니다(각 5회, 전부 같은 값).
+    fix:
+      en: >-
+        Both backends return 0 when the queued ciphertext plus the new packet would exceed 32 KiB,
+        so the packet stays in the reliable window and is retried later; the mbed TLS buffer now
+        counts its bytes. A unit test fails on both backends when the limit is removed. Built with
+        `--enable-werror` against OpenSSL 3.5.9, mbed TLS 4.3.0 and LibreSSL 4.4.1.
+      ko: >-
+        큐에 쌓인 암호문과 새 패킷의 합이 32KiB를 넘으면 두 백엔드 모두 0을 돌려주어 패킷이 수신 창에
+        남았다가 나중에 다시 처리되게 했고, mbed TLS 버퍼가 바이트 수를 세게 했습니다. 상한을 빼면 두
+        백엔드 모두에서 실패하는 단위 시험을 붙였고, OpenSSL 3.5.9·mbed TLS 4.3.0·LibreSSL 4.4.1로
+        `--enable-werror` 빌드했습니다.
+
+  - project: OpenVPN
+    repo: OpenVPN/openvpn
     pr: 2505
     gerrit: https://gerrit.openvpn.net/c/openvpn/+/2505
     title:
