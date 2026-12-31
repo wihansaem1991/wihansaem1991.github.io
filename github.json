@@ -10,8 +10,8 @@
    "ci_waiting": 0,
    "draft": false,
    "ended": null,
-   "first_response": null,
-   "last_response": null,
+   "first_response": "2026-12-31",
+   "last_response": "2026-12-31",
    "opened": "2026-12-30",
    "stage": "review"
   },
@@ -783,8 +783,8 @@
    "ci_waiting": 0,
    "draft": false,
    "ended": null,
-   "first_response": "2026-12-29",
-   "last_response": "2026-12-29",
+   "first_response": null,
+   "last_response": null,
    "opened": "2026-12-29",
    "stage": "review"
   },
@@ -802,8 +802,8 @@
    "ci_waiting": 4,
    "draft": false,
    "ended": null,
-   "first_response": "2026-12-23",
-   "last_response": "2026-12-23",
+   "first_response": null,
+   "last_response": null,
    "opened": "2026-12-23",
    "stage": "ci_approval"
   },
