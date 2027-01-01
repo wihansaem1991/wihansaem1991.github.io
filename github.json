@@ -569,6 +569,44 @@
   "merge": null,
   "url": "https://gerrit.openvpn.net/c/openvpn/+/2520"
  },
+ "OpenVPN/openvpn#2521": {
+  "approvals": [],
+  "live": {
+   "checks": {
+    "fail": 0,
+    "pass": 0,
+    "pending": 0
+   },
+   "ci_waiting": 0,
+   "draft": false,
+   "ended": null,
+   "first_response": null,
+   "last_response": null,
+   "opened": "2027-01-01",
+   "stage": "review"
+  },
+  "merge": null,
+  "url": "https://gerrit.openvpn.net/c/openvpn/+/2521"
+ },
+ "OpenVPN/openvpn#2522": {
+  "approvals": [],
+  "live": {
+   "checks": {
+    "fail": 0,
+    "pass": 0,
+    "pending": 0
+   },
+   "ci_waiting": 0,
+   "draft": false,
+   "ended": null,
+   "first_response": null,
+   "last_response": null,
+   "opened": "2027-01-01",
+   "stage": "review"
+  },
+  "merge": null,
+  "url": "https://gerrit.openvpn.net/c/openvpn/+/2522"
+ },
  "RustCrypto/AEADs#894": {
   "approvals": [],
   "live": {
@@ -904,6 +942,63 @@
   },
   "merge": null,
   "url": "https://gitlab.com/gnutls/gnutls/-/merge_requests/2240"
+ },
+ "gnutls/gnutls#2243": {
+  "approvals": [],
+  "live": {
+   "checks": {
+    "fail": 1,
+    "pass": 0,
+    "pending": 0
+   },
+   "ci_waiting": 0,
+   "draft": false,
+   "ended": null,
+   "first_response": null,
+   "last_response": null,
+   "opened": "2027-01-01",
+   "stage": "review"
+  },
+  "merge": null,
+  "url": "https://gitlab.com/gnutls/gnutls/-/merge_requests/2243"
+ },
+ "gnutls/gnutls#2244": {
+  "approvals": [],
+  "live": {
+   "checks": {
+    "fail": 1,
+    "pass": 0,
+    "pending": 0
+   },
+   "ci_waiting": 0,
+   "draft": false,
+   "ended": null,
+   "first_response": null,
+   "last_response": null,
+   "opened": "2027-01-01",
+   "stage": "review"
+  },
+  "merge": null,
+  "url": "https://gitlab.com/gnutls/gnutls/-/merge_requests/2244"
+ },
+ "gnutls/gnutls#2245": {
+  "approvals": [],
+  "live": {
+   "checks": {
+    "fail": 1,
+    "pass": 0,
+    "pending": 0
+   },
+   "ci_waiting": 0,
+   "draft": false,
+   "ended": null,
+   "first_response": null,
+   "last_response": null,
+   "opened": "2027-01-01",
+   "stage": "review"
+  },
+  "merge": null,
+  "url": "https://gitlab.com/gnutls/gnutls/-/merge_requests/2245"
  },
  "latchset/kryoptic#566": {
   "approvals": [],
