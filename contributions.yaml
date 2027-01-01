@@ -2523,6 +2523,49 @@ entries:
 
   - project: OpenVPN
     repo: OpenVPN/openvpn
+    pr: 2521
+    gerrit: https://gerrit.openvpn.net/c/openvpn/+/2521
+    title:
+      en: "PUSH_UPDATE: reset option state after each message sequence"
+      ko: "PUSH_UPDATE: 메시지 묶음이 끝날 때마다 옵션 상태 비우기"
+    type: bugfix
+    cve: null
+    cvss: null
+    status: open
+    submitted: 2027-01-01
+    defect:
+      en: >-
+        After the initial PUSH_REPLY, the client kept the option-type bits and the continuation
+        state of earlier push messages. An update whose routes the client had disabled with
+        route-nopull or pull-filter ignore still reopened the TUN device, and after an interrupted
+        continuation a later standalone update was treated as another continuation.
+      ko: >-
+        처음 PUSH_REPLY 뒤에도 클라이언트가 앞선 push 메시지의 옵션 종류 비트와 이어받기 상태를 그대로 들고 있었습니다.
+        그래서 route-nopull·pull-filter ignore 로 막아 둔 갱신에도 TUN 장치를 다시 열었고, 끊긴 이어받기 뒤의 단독
+        갱신을 또 하나의 이어받기로 다뤘습니다.
+    background:
+      en: >-
+        OpenVPN's server-pushed option protocol (PUSH_REPLY, PUSH_UPDATE and push-continuation)
+        and the client state that carries over between messages.
+      ko: >-
+        OpenVPN 서버가 내려주는 옵션 프로토콜(PUSH_REPLY·PUSH_UPDATE·push-continuation)과 메시지 사이에 남는 클라이언트 상태.
+    found_by:
+      en: >-
+        A state-machine review of the push path, then unit tests that replay PUSH_REPLY followed by
+        filtered, interrupted and standalone PUSH_UPDATE messages.
+      ko: >-
+        push 경로의 상태를 훑은 뒤, PUSH_REPLY 다음에 걸러진·끊긴·단독 PUSH_UPDATE 를 차례로 넣는 단위 시험으로 쟀습니다.
+    fix:
+      en: >-
+        Reset the continuation state before parsing each message and clear both pieces of state
+        once a sequence ends. Four new cases fail without the change and pass with it (3 runs
+        each); make check is unchanged.
+      ko: >-
+        메시지마다 읽기 전에 이어받기 상태를 비우고, 묶음이 끝나면 두 상태를 모두 비웠습니다. 새 시험 넷은 수정 없이 실패하고
+        수정하면 통과하며(각 3회), make check 결과는 그대로입니다.
+
+  - project: OpenVPN
+    repo: OpenVPN/openvpn
     pr: 2520
     gerrit: https://gerrit.openvpn.net/c/openvpn/+/2520
     title:
