@@ -2589,6 +2589,49 @@ entries:
 
   - project: OpenVPN
     repo: OpenVPN/openvpn
+    pr: 2522
+    gerrit: https://gerrit.openvpn.net/c/openvpn/+/2522
+    title:
+      en: "multi: keep failed client sessions out of established state"
+      ko: "multi: 거부된 클라이언트 세션을 연결 완료 상태에 두지 않기"
+    type: bugfix
+    cve: null
+    cvss: null
+    status: open
+    submitted: 2027-01-01
+    defect:
+      en: >-
+        When a client-connect script or plugin rejected a client, or a client config disabled it,
+        the server still ran the client-disconnect handlers as if a connect hook had succeeded,
+        counted the client and sent >CLIENT:ESTABLISHED on the management interface for a session
+        that had failed.
+      ko: >-
+        client-connect 스크립트·플러그인이 클라이언트를 거부하거나 설정이 막아도, 서버가 연결 훅이 성공한 것처럼
+        client-disconnect 훅을 부르고 그 클라이언트를 세며 실패한 세션에 관리 인터페이스 >CLIENT:ESTABLISHED 를 보냈습니다.
+    background:
+      en: >-
+        OpenVPN's client authentication state machine (immediate and deferred client-connect
+        handlers) and the management interface client notifications.
+      ko: >-
+        OpenVPN 클라이언트 인증 상태 기계(즉시·지연 client-connect 훅)와 관리 인터페이스 클라이언트 알림.
+    found_by:
+      en: >-
+        A loopback server and client driven through nine connect paths (scripts, plugin v1 and v2,
+        deferred success and failure, management client authentication), 3 runs each before and after.
+      ko: >-
+        루프백 서버·클라이언트로 연결 경로 아홉 가지(스크립트, 플러그인 v1·v2, 지연 성공·실패, 관리 인터페이스 인증)를
+        수정 전후 각 3회 돌렸습니다.
+    fix:
+      en: >-
+        Record a successful connect hook only for plugins and scripts, and update the client count
+        and ESTABLISHED only when the session did not fail, keeping the late-setup accounting that
+        was just added. A new system test fails without the change and passes with it.
+      ko: >-
+        플러그인·스크립트가 성공했을 때만 연결 훅 성공을 기록하고, 세션이 실패하지 않았을 때만 클라이언트 수와 ESTABLISHED 를
+        올렸습니다. 최근에 들어간 late-setup 처리는 그대로 두었고, 새 시스템 시험은 수정 없이 실패하고 수정하면 통과합니다.
+
+  - project: OpenVPN
+    repo: OpenVPN/openvpn
     pr: 2521
     gerrit: https://gerrit.openvpn.net/c/openvpn/+/2521
     title:
