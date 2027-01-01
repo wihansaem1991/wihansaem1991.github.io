@@ -561,10 +561,10 @@
    "ci_waiting": 0,
    "draft": false,
    "ended": null,
-   "first_response": null,
-   "last_response": null,
+   "first_response": "2027-01-01",
+   "last_response": "2027-01-01",
    "opened": "2026-12-31",
-   "stage": "review"
+   "stage": "changes"
   },
   "merge": null,
   "url": "https://gerrit.openvpn.net/c/openvpn/+/2520"
