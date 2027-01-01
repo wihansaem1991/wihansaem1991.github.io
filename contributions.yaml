@@ -5362,7 +5362,7 @@ vulnerabilities:
     channel:
       en: Project security bug tracker
       ko: 프로젝트 보안 버그 관리
-    status: triage
+    status: closed
     cve: null
     cvss: null
   - label: VR-46
