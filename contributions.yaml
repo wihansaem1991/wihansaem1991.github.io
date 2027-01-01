@@ -2187,6 +2187,72 @@ entries:
 
   - project: GnuTLS
     repo: gnutls/gnutls
+    pr: 2245
+    gitlab: https://gitlab.com/gnutls/gnutls/-/merge_requests/2245
+    title:
+      en: "crypto-api: validate AEAD API inputs"
+      ko: "crypto-api: AEAD API 입력 검사"
+    type: hardening
+    cve: null
+    cvss: null
+    status: open
+    submitted: 2027-01-01
+    defect:
+      en: >-
+        The AEAD entry points did not check nonce and tag lengths for ChaCha20-Poly1305, AES-SIV, SIV-GCM and CCM, which led to out-of-bounds reads and Nettle assertion aborts; decryptv2 accepted a NULL tag without verification, and the SIV fallback copied the tag into the plaintext.
+      ko: >-
+        AEAD 진입 함수가 ChaCha20-Poly1305·AES-SIV·SIV-GCM·CCM의 nonce·태그 길이를 보지 않아 범위 밖 읽기와 Nettle assert 종료가 났고, decryptv2는 NULL 태그를 검증 없이 받았으며, SIV 폴백은 평문 자리에 태그를 복사했습니다.
+    background:
+      en: >-
+        AEAD nonce and tag requirements (RFC 8439, RFC 5297, NIST SP 800-38C) and the follow-up to the recent output-length checks in the cipher API (9d1c53273).
+      ko: >-
+        AEAD nonce·태그 요건(RFC 8439, RFC 5297, NIST SP 800-38C)과 암호 API 출력 길이 검사(9d1c53273)의 후속.
+    found_by:
+      en: >-
+        Calls with short nonces and tags, NULL tags and tag-prefixed round trips under ASan and UBSan, each 3 times.
+      ko: >-
+        짧은 nonce·태그, NULL 태그, 태그 앞붙임 왕복을 ASan·UBSan으로 각 3회 돌렸습니다.
+    fix:
+      en: >-
+        One shared length check at the five entry points, NULL tag rejection and the SIV pointer fix; the extended test fails without the change and passes with it (3 runs each), also in FIPS mode.
+      ko: >-
+        다섯 진입 함수에 공통 길이 검사를 두고 NULL 태그를 거부하며 SIV 포인터를 바로잡았습니다. 늘린 시험은 수정 없이 실패하고 수정하면 통과합니다(각 3회, FIPS 모드 포함).
+
+  - project: GnuTLS
+    repo: gnutls/gnutls
+    pr: 2244
+    gitlab: https://gitlab.com/gnutls/gnutls/-/merge_requests/2244
+    title:
+      en: "src: check the matched OCSP response entry in gnutls-cli"
+      ko: "src: gnutls-cli 가 맞는 OCSP 응답 항목을 보게 하기"
+    type: hardening
+    cve: null
+    cvss: null
+    status: open
+    submitted: 2027-01-01
+    defect:
+      en: >-
+        gnutls-cli --ocsp found the response entry matching the certificate but read the status of entry 0, so a revoked certificate was accepted when an unrelated good entry came first. This is the command-line copy of the CVE-2026-3832 issue.
+      ko: >-
+        gnutls-cli --ocsp 가 인증서에 맞는 응답 항목을 찾아 놓고 0번 항목의 상태를 읽어, 관계없는 정상 항목이 앞에 있으면 폐기된 인증서를 받아들였습니다. CVE-2026-3832 와 같은 결함의 명령줄 도구 사본입니다.
+    background:
+      en: >-
+        OCSP responses with several SingleResponse entries (RFC 6960) and tracing a CVE fix to code that shared its origin.
+      ko: >-
+        SingleResponse 가 여럿인 OCSP 응답(RFC 6960)과, CVE 수정과 출처가 같은 코드를 따라가 보는 방법.
+    found_by:
+      en: >-
+        A local server and a two-entry OCSP response built with the existing test CA, 3 runs before and after.
+      ko: >-
+        기존 시험 CA로 만든 두 항목짜리 OCSP 응답과 로컬 서버로 수정 전후 각 3회 돌렸습니다.
+    fix:
+      en: >-
+        Read the matched entry; a new test fails without the fix and passes with it (3 runs each).
+      ko: >-
+        맞는 항목을 읽게 했고, 새 시험은 수정 없이 실패하고 수정하면 통과합니다(각 3회).
+
+  - project: GnuTLS
+    repo: gnutls/gnutls
     pr: 2243
     gitlab: https://gitlab.com/gnutls/gnutls/-/merge_requests/2243
     title:
