@@ -560,11 +560,11 @@
    },
    "ci_waiting": 0,
    "draft": false,
-   "ended": null,
+   "ended": "2027-01-02",
    "first_response": "2027-01-01",
    "last_response": "2027-01-01",
    "opened": "2026-12-31",
-   "stage": "changes"
+   "stage": "closed"
   },
   "merge": null,
   "url": "https://gerrit.openvpn.net/c/openvpn/+/2520"
@@ -909,8 +909,8 @@
   "approvals": [],
   "live": {
    "checks": {
-    "fail": 0,
-    "pass": 1,
+    "fail": 1,
+    "pass": 0,
     "pending": 0
    },
    "ci_waiting": 0,
