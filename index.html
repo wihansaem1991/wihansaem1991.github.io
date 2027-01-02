@@ -118,7 +118,7 @@
   </header>
 
   <section class="stats" id="stats">
-    <div class="kpis"><div class="kpi"><div class="kpi-n">43</div><div class="kpi-l">Landed</div></div><div class="kpi"><div class="kpi-n">13</div><div class="kpi-l">Projects</div></div><div class="kpi"><div class="kpi-n">47</div><div class="kpi-l">Vulnerability reports</div></div><div class="kpi"><div class="kpi-n">30</div><div class="kpi-l">Repositories I audit</div></div></div>
+    <div class="kpis"><div class="kpi"><div class="kpi-n">43</div><div class="kpi-l">Landed</div></div><div class="kpi"><div class="kpi-n">13</div><div class="kpi-l">Projects</div></div><div class="kpi"><div class="kpi-n">48</div><div class="kpi-l">Vulnerability reports</div></div><div class="kpi"><div class="kpi-n">30</div><div class="kpi-l">Repositories I audit</div></div></div>
     <h3 class="chart-h">Landed by project</h3><div class="bars">
       <details class="bar">
         <summary>
@@ -541,7 +541,7 @@
   </section>
 
   <details class="fold" id="vulns">
-    <summary><b>Vulnerability reports</b> <span class="fold-n">47</span></summary>
+    <summary><b>Vulnerability reports</b> <span class="fold-n">48</span></summary>
     <div class="fold-body"><p class="hint">Reported through each project's private channel; named once the project publishes a fix.</p>
     <details class="entry" id="VR-2">
       <summary>
@@ -862,6 +862,14 @@
         <span class="line3">submitted 2026-12-31 · Project security support email · CVE none yet</span>
       </summary>
       <div class="body"><dl><dt>Problem</dt><dd>Six C# wrapper paths passed undersized managed buffers to native key initialisation, key import, cipher-list and AES-GCM routines, causing heap out-of-bounds writes and, for Curve25519 imports, incorrect keys.</dd><dt>Background</dt><dd>Native key objects have their own allocation sizes and lifetimes, while managed output buffers need explicit capacity checks before native code writes to them.</dd><dt>How it was found</dt><dd>Public-API tests on normal and AddressSanitizer builds, with valid-input controls and a Curve25519 shared-secret comparison.</dd><dt>Fix</dt><dd>The maintainer opened public PR #12820. Hansaem Wi confirmed the six reported issues at commit 0ae4e89f: all 14 API cases passed three times on each build, imported Curve25519 keys produced matching shared secrets in 6 of 6 runs, and the pre-PR controls still failed.</dd><dt>Evidence</dt><dd class="evidence"><a href="https://github.com/wolfSSL/wolfssl/pull/12820" target="_blank" rel="noopener">Fix pull request #12820 ↗</a></dd></dl></div>
+    </details>
+    <details class="entry" id="VR-52">
+      <summary>
+        <span class="line1"><b>Vulnerability report VR-52</b> <span class="badge vuln">Vulnerability</span></span>
+        <span class="line2">Project and details withheld until disclosure</span>
+        <span class="line3">submitted 2027-01-02 · Project security mailbox · CVE none yet</span>
+      </summary>
+      <div class="body"><p class="none">Reported through the project's private channel. Details follow once the project publishes a fix.</p></div>
     </details>
     <details class="entry" id="VR-51">
       <summary>
