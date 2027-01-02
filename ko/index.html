@@ -118,7 +118,7 @@
   </header>
 
   <section class="stats" id="stats">
-    <div class="kpis"><div class="kpi"><div class="kpi-n">43</div><div class="kpi-l">반영된 기여</div></div><div class="kpi"><div class="kpi-n">13</div><div class="kpi-l">기여한 프로젝트</div></div><div class="kpi"><div class="kpi-n">47</div><div class="kpi-l">취약점 보고</div></div><div class="kpi"><div class="kpi-n">30</div><div class="kpi-l">분석 중인 저장소</div></div></div>
+    <div class="kpis"><div class="kpi"><div class="kpi-n">43</div><div class="kpi-l">반영된 기여</div></div><div class="kpi"><div class="kpi-n">13</div><div class="kpi-l">기여한 프로젝트</div></div><div class="kpi"><div class="kpi-n">48</div><div class="kpi-l">취약점 보고</div></div><div class="kpi"><div class="kpi-n">30</div><div class="kpi-l">분석 중인 저장소</div></div></div>
     <h3 class="chart-h">프로젝트별 반영 기여</h3><div class="bars">
       <details class="bar">
         <summary>
@@ -541,7 +541,7 @@
   </section>
 
   <details class="fold" id="vulns">
-    <summary><b>취약점 보고</b> <span class="fold-n">47</span></summary>
+    <summary><b>취약점 보고</b> <span class="fold-n">48</span></summary>
     <div class="fold-body"><p class="hint">각 프로젝트의 비공개 경로로 보고했고, 프로젝트가 수정을 공개하면 이름을 채웁니다.</p>
     <details class="entry" id="VR-2">
       <summary>
@@ -862,6 +862,14 @@
         <span class="line3">제출 2026-12-31 · 프로젝트 보안 지원 메일 · CVE 아직 없음</span>
       </summary>
       <div class="body"><dl><dt>문제</dt><dd>C# 래퍼 여섯 경로가 네이티브 키 초기화·가져오기·암호 목록·AES-GCM 함수에 작은 관리 버퍼를 넘겨 힙 범위 밖 쓰기가 났고, Curve25519 가져오기에서는 잘못된 키도 만들어졌습니다.</dd><dt>배경 지식</dt><dd>네이티브 키 객체는 자체 할당 크기와 수명을 가지며, 네이티브 코드가 쓰기 전에 관리 출력 버퍼의 용량을 명시적으로 확인해야 합니다.</dd><dt>찾은 방법</dt><dd>일반 빌드와 AddressSanitizer 빌드에서 공개 API를 시험하고, 정상 입력 대조군과 Curve25519 공유 비밀값 비교로 확인했습니다.</dd><dt>수정</dt><dd>메인테이너가 공개 PR #12820을 열었습니다. Hansaem Wi가 커밋 0ae4e89f에서 보고한 여섯 문제의 수정을 확인했습니다. API 14경우가 두 빌드에서 각 3회 통과하고, 가져온 Curve25519 키의 공유 비밀값이 6/6 일치했으며, 수정 전 대조군은 그대로 실패했습니다.</dd><dt>증빙</dt><dd class="evidence"><a href="https://github.com/wolfSSL/wolfssl/pull/12820" target="_blank" rel="noopener">수정 PR #12820 ↗</a></dd></dl></div>
+    </details>
+    <details class="entry" id="VR-52">
+      <summary>
+        <span class="line1"><b>취약점 보고 VR-52</b> <span class="badge vuln">취약점</span></span>
+        <span class="line2">공개 전까지 프로젝트·내용 비공개</span>
+        <span class="line3">제출 2027-01-02 · 프로젝트 보안 메일 · CVE 아직 없음</span>
+      </summary>
+      <div class="body"><p class="none">프로젝트의 비공개 경로로 보고했습니다. 프로젝트가 수정을 공개하면 내용을 채웁니다.</p></div>
     </details>
     <details class="entry" id="VR-51">
       <summary>
