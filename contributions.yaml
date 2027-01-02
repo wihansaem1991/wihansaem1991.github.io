@@ -5338,6 +5338,15 @@ vulnerabilities:
         메인테이너가 공개 PR #12820을 열었습니다. Hansaem Wi가 커밋 0ae4e89f에서 보고한 여섯 문제의
         수정을 확인했습니다. API 14경우가 두 빌드에서 각 3회 통과하고, 가져온 Curve25519 키의 공유
         비밀값이 6/6 일치했으며, 수정 전 대조군은 그대로 실패했습니다.
+  - label: VR-54
+    public: false
+    submitted: 2027-01-02
+    channel:
+      en: Project security bug tracker
+      ko: 프로젝트 보안 버그 트래커
+    status: triage
+    cve: null
+    cvss: null
   - label: VR-53
     public: false
     submitted: 2027-01-02
